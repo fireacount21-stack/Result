@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Public School Andharkotha - Official Student Result Portal</title>
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;500;600;700;800;900&family=Marck+Script&display=swap" rel="stylesheet">
+
+<!-- PDF Generator & QR Code Libraries -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<style>
+:root {
+    --primary: #0f296e;
+    --primary-mid: #1e40af;
+    --primary-light: #eff6ff;
+    --accent: #ea580c;
+    --accent-grad: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+    --gold: #f59e0b;
+    --success: #16a34a;
+    --danger: #dc2626;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: radial-gradient(circle at top left, #dbeafe 0%, #f1f5f9 45%, #e2e8f0 100%);
+    margin: 0;
+    padding: 16px 12px 45px 12px;
+    min-height: 100vh;
+    color: var(--text-main);
+}
+
+/* ================= TOP UTILITY BAR (SYNC + CORNER NOTICE) ================= */
+.top-utility-bar {
+    max-width: 820px;
+    margin: 0 auto 14px auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+}
+
+.cloud-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(6px);
+    border: 1px solid #cbd5e1;
+    padding: 6px 12px;
+    border-radius: 50px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #059669;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+
+.live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 8px #10b981;
+    animation: blinkDot 1.6s infinite;
+}
+
+@keyframes blinkDot {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+}
+
+/* ================= CORNER NOTICE BOARD WIDGET ================= */
+.corner-notice-wrapper {
+    position: relative;
+}
+
+.corner-notice-btn {
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+    border: 1.5px solid #f59e0b;
+    color: #92400e;
+    padding: 7px 14px;
+    border-radius: 50px;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.22);
+    transition: all 0.2s ease;
+    width: auto;
+    margin: 0;
+}
+
+.corner-notice-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(245, 158, 11, 0.32);
+}
+
+.notice-badge-ping {
+    background: #dc2626;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 10px;
+    animation: pulseBadge 1.5s infinite;
+}
+
+@keyframes pulseBadge {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.12); }
+    100% { transform: scale(1); }
+}
+
+.corner-notice-popover {
+    position: absolute;
+    right: 0;
+    top: 44px;
+    width: 320px;
+    max-width: calc(100vw - 24px);
+    background: #ffffff;
+    border: 2px solid #f59e0b;
+    border-radius: 16px;
+    box-shadow: 0 20px 40px -10px rgba(15, 23, 42, 0.28);
+    padding: 16px;
+    z-index: 2500;
+    display: none;
+    animation: popSlide 0.2s ease;
+}
+
+@keyframes popSlide {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.popover-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1.5px solid #fef3c7;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+}
+
+.popover-header h4 {
+    margin: 0;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #b45309;
+    text-transform: uppercase;
+}
+
+.popover-close {
+    background: #fef3c7;
+    color: #92400e;
+    border: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    padding: 0;
+    margin: 0;
+    box-shadow: none;
+}
+
+.popover-body {
+    font-size: 13px;
+    color: #334155;
+    line-height: 1.55;
+    white-space: pre-line;
+    max-height: 220px;
+    overflow-y: auto;
+}
+
+/* ================= MAIN CONTAINER (RESPONSIVE LAPTOP & MOBILE) ================= */
+.main-card {
+    max-width: 820px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 24px;
+    box-shadow: 0 25px 50px -12px rgba(15, 41, 110, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    overflow: hidden;
+}
+
+/* ================= HERO HEADER WITH ATTRACTIVE LOGO ================= */
+.school-hero {
+    background: linear-gradient(135deg, #0f296e 0%, #1e3a8a 60%, #1d4ed8 100%);
+    color: #ffffff;
+    padding: 28px 20px 26px 20px;
+    text-align: center;
+    position: relative;
+}
+
+.logo-ring {
+    width: 104px;
+    height: 104px;
+    margin: 0 auto 12px auto;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #d97706 100%);
+    padding: 4px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.28);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo-inner {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.logo-inner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.school-hero h1 {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: 0.8px;
+    color: #ffffff;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.school-hero h2 {
+    margin: 4px 0 10px 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: #fde68a;
+    letter-spacing: 1.5px;
+}
+
+.exam-pill-banner {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: #ffffff;
+    padding: 7px 18px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    backdrop-filter: blur(4px);
+}
+
+.tagline-text {
+    margin: 10px 0 0 0;
+    font-size: 11.5px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #bfdbfe;
+    font-weight: 600;
+}
+
+/* ================= LIVE ADMIT CARD ANNOUNCEMENT STRIP ================= */
+.admit-live-banner {
+    background: linear-gradient(90deg, #fff7ed 0%, #ffedd5 100%);
+    border-bottom: 1.5px solid #fed7aa;
+    padding: 12px 20px;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.admit-live-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #9a3412;
+}
+
+.admit-go-btn {
+    background: var(--accent-grad);
+    color: #ffffff;
+    text-decoration: none;
+    padding: 9px 18px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    box-shadow: 0 4px 12px rgba(234, 88, 12, 0.32);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: transform 0.2s ease;
+}
+
+.admit-go-btn:hover {
+    transform: scale(1.03);
+}
+
+/* ================= PORTAL BODY ================= */
+.portal-body {
+    padding: 24px 22px 28px 22px;
+}
+
+/* DESKTOP 2-COLUMN FORM GRID */
+.search-form-card {
+    background: #f8fafc;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 20px;
+}
+
+.search-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+@media (max-width: 600px) {
+    .search-grid {
+        grid-template-columns: 1fr;
+    }
+    .school-hero h1 {
+        font-size: 21px;
+    }
+    .admit-live-banner {
+        justify-content: center;
+        text-align: center;
+    }
+}
+
+label {
+    font-weight: 700;
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    color: #334155;
+}
+
+select, input {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    text-transform: uppercase;
+    background-color: #ffffff;
+    color: var(--text-main);
+    transition: all 0.2s ease;
+}
+
+select:focus, input:focus {
+    outline: none;
+    border-color: var(--primary-mid);
+    box-shadow: 0 0 0 4px rgba(30, 64, 175, 0.14);
+}
+
+.primary-action-btn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 16px;
+    background: linear-gradient(135deg, #0f296e 0%, #1d4ed8 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px -4px rgba(29, 78, 216, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+}
+
+.primary-action-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 24px -4px rgba(29, 78, 216, 0.55);
+}
+
+.primary-action-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* COMING SOON CARD */
+.coming-soon-card {
+    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+    border: 2px dashed #3b82f6;
+    border-radius: 18px;
+    padding: 34px 20px;
+    text-align: center;
+}
+
+.coming-soon-card h3 {
+    margin: 8px 0 6px 0;
+    color: #1e3a8a;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.coming-soon-card p {
+    margin: 0;
+    color: #2563eb;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* ================= TOP 3 TOPPERS HALL OF FAME ================= */
+.toppers-section {
+    margin-top: 24px;
+    background: #fffbeb;
+    padding: 20px;
+    border-radius: 18px;
+    border: 1.5px solid #fde68a;
+}
+
+.toppers-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 14px;
+}
+
+@media (max-width: 680px) {
+    .toppers-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.topper-card-1st {
+    background: linear-gradient(135deg, #ffffff 0%, #fef3c7 100%);
+    border: 2px solid #f59e0b;
+    border-radius: 14px;
+    padding: 14px;
+    box-shadow: 0 8px 18px -6px rgba(217, 119, 6, 0.25);
+}
+
+.topper-card-2nd {
+    background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
+    border: 2px solid #94a3b8;
+    border-radius: 14px;
+    padding: 14px;
+}
+
+.topper-card-3rd {
+    background: linear-gradient(135deg, #ffffff 0%, #ffedd5 100%);
+    border: 2px solid #ea580c;
+    border-radius: 14px;
+    padding: 14px;
+}
+
+.topper-pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 10.5px;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+.pill-1 { background: #b45309; }
+.pill-2 { background: #334155; }
+.pill-3 { background: #9a3412; }
+
+/* ================= AUTHENTIC A4 MARKSHEET ================= */
+.a4-print-box {
+    width: 100%;
+    max-width: 660px;
+    margin: 0 auto;
+    background: #ffffff;
+}
+
+.mark-sheet {
+    border: 4px double #0f296e;
+    padding: 22px;
+    background: #ffffff !important;
+    border-radius: 14px;
+    position: relative;
+    overflow: hidden;
+    color: #1e293b;
+}
+
+.watermark-seal {
+    position: absolute;
+    top: 52%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-12deg);
+    width: 245px;
+    height: 245px;
+    border: 8px dashed rgba(15, 41, 110, 0.08);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: rgba(15, 41, 110, 0.09);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.watermark-seal .wm-title {
+    font-size: 17px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+}
+
+.watermark-seal .wm-core {
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    margin: 7px 0;
+    border-top: 2px solid rgba(15, 41, 110, 0.09);
+    border-bottom: 2px solid rgba(15, 41, 110, 0.09);
+    padding: 3px 0;
+    width: 85%;
+}
+
+.mark-sheet-content {
+    position: relative;
+    z-index: 1;
+}
+
+.marksheet-header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #0f296e;
+    padding-bottom: 12px;
+}
+
+.header-center {
+    text-align: center;
+    flex: 1;
+    padding: 0 8px;
+}
+
+.qr-box {
+    width: 74px;
+    height: 74px;
+    border: 1px solid #cbd5e1;
+    padding: 4px;
+    background: #fff;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.qr-box canvas, .qr-box img {
+    width: 64px !important;
+    height: 64px !important;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 14px;
+    margin-top: 12px;
+    font-size: 13px;
+    background: #f8fafc;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    background: #ffffff;
+}
+
+table, th, td {
+    border: 1px solid #334155;
+}
+
+th {
+    background: #0f296e;
+    color: white;
+    padding: 7px 6px;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+td {
+    padding: 6px;
+    text-align: center;
+    font-size: 12.5px;
+    font-weight: 500;
+}
+
+.pass { color: var(--success); font-weight: bold; }
+.fail { color: var(--danger); font-weight: bold; }
+
+.sign-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 24px;
+    font-weight: bold;
+    font-size: 11.5px;
+    text-align: center;
+}
+
+.sign-block { flex: 1; }
+
+.cursive-sign-teacher {
+    font-family: 'Marck Script', cursive;
+    font-size: 24px;
+    color: #0b3cb1;
+    transform: rotate(-6deg);
+    margin-bottom: -8px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cursive-sign-principal {
+    font-family: 'Great Vibes', cursive;
+    font-size: 26px;
+    color: #1e1b4b;
+    transform: rotate(-4deg);
+    margin-bottom: -8px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sign-line {
+    border-top: 1.5px dotted #475569;
+    width: 80%;
+    margin: 4px auto 6px auto;
+}
+
+.official-seal-stamp {
+    width: 76px;
+    height: 76px;
+    border: 2.5px dashed #0f296e;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 7.5px;
+    font-weight: 800;
+    color: #0f296e;
+    transform: rotate(-10deg);
+    line-height: 1.2;
+    padding: 4px;
+    margin: auto;
+}
+
+.result-actions-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+@media (max-width: 550px) {
+    .result-actions-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+.btn-sub {
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* LOADING & MODAL */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(3px);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 11000;
+    color: #ffffff;
+}
+
+.spinner-ring {
+    width: 46px;
+    height: 46px;
+    border: 5px solid rgba(255, 255, 255, 0.25);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    animation: spinLoader 0.8s linear infinite;
+    margin-bottom: 12px;
+}
+
+@keyframes spinLoader { to { transform: rotate(360deg); } }
+
+.custom-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+}
+
+.custom-modal-card {
+    background: #ffffff;
+    width: 90%;
+    max-width: 380px;
+    border-radius: 18px;
+    padding: 24px;
+    text-align: center;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+.modal-icon-badge {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    margin: 0 auto 12px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+}
+
+.badge-error { background: #fee2e2; color: #dc2626; }
+.badge-info { background: #dbeafe; color: #2563eb; }
+
+.footer {
+    text-align: center;
+    padding: 18px;
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+@media print {
+    body { background: white !important; padding: 0 !important; }
+    .top-utility-bar, .school-hero, .admit-live-banner, .no-print, .footer { display: none !important; }
+    .main-card { box-shadow: none !important; border: none !important; max-width: 100% !important; }
+    .portal-body { padding: 0 !important; }
+    #printableMarksheet { display: block !important; margin: 0 auto !important; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- GLOBAL LOADING OVERLAY -->
+<div class="loading-overlay" id="globalLoadingOverlay">
+    <div class="spinner-ring"></div>
+    <div id="globalLoadingText" style="font-size:15px; font-weight:700;">Fetching Result...</div>
+</div>
+
+<!-- ================= TOP BAR: LIVE SYNC & CORNER NOTICE BOARD ================= -->
+<div class="top-utility-bar no-print">
+    <div class="cloud-pill">
+        <span class="live-dot"></span>
+        <span id="cloudSyncText">Live Portal</span>
+    </div>
+
+    <!-- SMALL CORNER NOTICE BOARD WIDGET -->
+    <div class="corner-notice-wrapper" id="cornerNoticeWrapper">
+        <button type="button" class="corner-notice-btn" onclick="toggleNoticePopover(event)">
+            <span>📢</span>
+            <span>Notice</span>
+            <span class="notice-badge-ping" id="noticePingBadge" style="display:none;">NEW</span>
+        </button>
+
+        <div class="corner-notice-popover" id="cornerNoticePopover">
+            <div class="popover-header">
+                <h4 id="popoverNoticeTitle">📢 SCHOOL NOTICE</h4>
+                <button type="button" class="popover-close" onclick="closeNoticePopover()">✕</button>
+            </div>
+            <div class="popover-body" id="popoverNoticeContent">
+                अभी कोई नई सूचना नहीं है।
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ================= MAIN STUDENT PORTAL CARD ================= -->
+<div class="main-card">
+
+    <!-- ATTRACTIVE HEADER WITH SCHOOL LOGO -->
+    <div class="school-hero">
+        <div class="logo-ring">
+            <div class="logo-inner">
+                <img src="Screenshot_20260724-185055.jpg" alt="School Logo" onerror="this.style.display='none'; document.getElementById('fallbackSvgLogo').style.display='block';">
+                <!-- CRISP VECTOR SCHOOL CREST LOGO -->
+                <svg id="fallbackSvgLogo" style="display:none; width:74px; height:74px;" viewBox="0 0 100 100" fill="none">
+                    <circle cx="50" cy="50" r="46" fill="#0f296e" stroke="#f59e0b" stroke-width="3"/>
+                    <path d="M50 18L22 32L50 46L78 32L50 18Z" fill="#fbbf24"/>
+                    <path d="M30 39V56C30 63 39 69 50 69C61 69 70 63 70 56V39L50 49L30 39Z" fill="#ffffff"/>
+                    <path d="M74 34V52" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+                    <circle cx="74" cy="54" r="3" fill="#fbbf24"/>
+                    <text x="50" y="84" text-anchor="middle" fill="#fde68a" font-size="10" font-weight="800" font-family="Inter, sans-serif">SPS</text>
+                </svg>
+            </div>
+        </div>
+
+        <h1 id="publicSchoolName">SMART PUBLIC SCHOOL</h1>
+        <h2 id="publicBranch">ANDHARKOTHA</h2>
+        <div class="exam-pill-banner" id="publicExamHeading">FIRST TERMINAL EXAMINATION 2026-27</div>
+        <p class="tagline">Dream • Learn • Achieve</p>
+    </div>
+
+    <!-- 🎫 LIVE ADMIT CARD STRIP (Automatically appears when Admin enables Admit Card!) -->
+    <div class="admit-live-banner no-print" id="admitLiveBanner">
+        <div class="admit-live-info">
+            <span style="font-size:22px;">🎫</span>
+            <div>
+                <div>Examination Admit Card is Live!</div>
+                <div style="font-size:11.5px; font-weight:500; color:#c2410c;">अपना प्रवेश पत्र (Hall Ticket) डाउनलोड करने के लिए यहाँ क्लिक करें</div>
+            </div>
+        </div>
+        <a href="admit.html" class="admit-go-btn">
+            <span>Download Admit Card</span>
+            <span>→</span>
+        </a>
+    </div>
+
+    <!-- PORTAL MAIN BODY -->
+    <div class="portal-body">
+
+        <!-- COMING SOON CARD -->
+        <div id="comingSoonSection" class="coming-soon-card" style="display:none;">
+            <span style="font-size:42px;">⏳</span>
+            <h3>RESULT COMING SOON...</h3>
+            <p>प्रिय अभिभावक एवं छात्र, परीक्षा परिणाम बहुत जल्द यहाँ प्रकाशित किया जाएगा।</p>
+            <p style="font-size:12px; color:#64748b; margin-top:8px;">कृपया सूचना के लिए ऊपर कोने में दिए गए Notice को चेक करते रहें।</p>
+        </div>
+
+        <!-- SEARCH FORM -->
+        <div id="searchSection" class="search-form-card">
+            <div class="search-grid">
+                <div>
+                    <label for="class">1. Select Class</label>
+                    <select id="class">
+                        <option value="">-- SELECT CLASS --</option>
+                        <option>NURSERY A</option> 
+                        <option>NURSERY B</option>
+                        <option>NURSERY C</option>
+                        <option>LKG</option>
+                        <option>UKG</option>
+                        <option>CLASS 1</option>
+                        <option>CLASS 2</option>
+                        <option>CLASS 3</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="roll">2. Enter Roll Number</label>
+                    <input type="number" id="roll" placeholder="ENTER ROLL NUMBER">
+                </div>
+            </div>
+
+            <button type="button" onclick="checkResult()" id="checkResultBtn" class="primary-action-btn">
+                <span>⚡</span>
+                <span id="checkResultBtnText">CHECK & VIEW MARKSHEET</span>
+                <span>🔍</span>
+            </button>
+        </div>
+
+        <!-- MARKSHEET OUTPUT AREA -->
+        <div id="result"></div>
+
+        <!-- TOP 3 SCHOOL TOPPERS HALL OF FAME -->
+        <div id="publicToppersContainer" class="toppers-section no-print" style="display:none;"></div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer no-print">
+        <div>© <span id="footerSchoolName">Smart Public School Andharkotha</span></div>
+        <div style="font-size:12px; margin-top:3px;">Designed & Developed by <b style="color:#0f296e;">MD EHTESAB</b></div>
+    </div>
+</div>
+
+<!-- POPUP MODAL -->
+<div class="custom-modal-overlay" id="customPopup">
+    <div class="custom-modal-card">
+        <div class="modal-icon-badge" id="popupBadge">ℹ</div>
+        <h3 style="margin:0 0 6px 0; font-size:18px;" id="popupTitle">Notice</h3>
+        <p style="margin:0 0 18px 0; font-size:13.5px; color:#64748b; line-height:1.5;" id="popupMsg">Message</p>
+        <button type="button" onclick="closePopup()" style="width:100%; padding:10px; border:none; border-radius:10px; background:#0f296e; color:#fff; font-weight:700; cursor:pointer;">OK</button>
+    </div>
+</div>
+
+<!-- ==================== FIREBASE SDK & STUDENT RESULT LOGIC ==================== -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { 
+    getFirestore, 
+    collection, 
+    doc, 
+    getDoc, 
+    getDocs,
+    query,
+    where,
+    onSnapshot 
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCdn_l6kTNBSkKbFevCCeNcGkreXFm67GI",
+  authDomain: "smart-public-school-result.firebaseapp.com",
+  projectId: "smart-public-school-result",
+  storageBucket: "smart-public-school-result.firebasestorage.app",
+  messagingSenderId: "774521996585",
+  appId: "1:774521996585:web:3c4db4f70ef517c2eae338",
+  measurementId: "G-XJBMMKN0LF"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const fullMarksConfig = {
+    nursery: { English: 100, Hindi: 100, Mathematics: 100, Urdu: 100, Speaking: 25, Arabic: 25, Drawing: 25, Dictation: 25 },
+    senior: { English: 100, Hindi: 100, Mathematics: 100, Urdu: 100, Science: 100, SST: 100, Computer: 75, GK: 25, Speaking: 25, Arabic: 25, Drawing: 25, Dictation: 25 }
+};
+
+let cloudStudentsCache = [];
+let cloudSettings = {
+    schoolName: "SMART PUBLIC SCHOOL",
+    schoolBranch: "ANDHARKOTHA",
+    controllerName: "SAHIL AKHTAR",
+    examName: "FIRST TERMINAL EXAMINATION",
+    session: "2026-27",
+    publishResultPortal: true,
+    publishAdmitCard: true,
+    publishToppers: false,
+    noticeLive: false,
+    noticeTitle: "📢 SCHOOL NOTICE",
+    noticeContent: ""
+};
+
+// ==================== CORNER NOTICE POPOVER TOGGLE ====================
+window.toggleNoticePopover = function(e) {
+    if (e) e.stopPropagation();
+    const pop = document.getElementById("cornerNoticePopover");
+    if (!pop) return;
+    pop.style.display = (pop.style.display === "block") ? "none" : "block";
+};
+
+window.closeNoticePopover = function() {
+    const pop = document.getElementById("cornerNoticePopover");
+    if (pop) pop.style.display = "none";
+};
+
+window.addEventListener("click", function(e) {
+    const wrap = document.getElementById("cornerNoticeWrapper");
+    const pop = document.getElementById("cornerNoticePopover");
+    if (wrap && pop && !wrap.contains(e.target)) {
+        pop.style.display = "none";
+    }
+});
+
+// ==================== LOADING & POPUP ====================
+function setGlobalLoading(show, text = "Loading Result...") {
+    const overlay = document.getElementById("globalLoadingOverlay");
+    const label = document.getElementById("globalLoadingText");
+    if (!overlay) return;
+    if (show) {
+        if (label) label.innerText = text;
+        overlay.style.display = "flex";
+    } else {
+        overlay.style.display = "none";
+    }
+}
+
+window.showPopup = function(type, title, message) {
+    const overlay = document.getElementById("customPopup");
+    const badge = document.getElementById("popupBadge");
+    badge.className = "modal-icon-badge " + (type === "error" ? "badge-error" : "badge-info");
+    badge.innerText = type === "error" ? "✕" : "ℹ";
+    document.getElementById("popupTitle").innerText = title;
+    document.getElementById("popupMsg").innerText = message;
+    overlay.style.display = "flex";
+};
+
+window.closePopup = function() {
+    document.getElementById("customPopup").style.display = "none";
+};
+
+// ==================== TERMINAL-ISOLATED MARKS HELPERS ====================
+function getActiveTerminalKey() {
+    const exam = (cloudSettings.examName || "FIRST TERMINAL EXAMINATION").trim().toUpperCase().replace(/[^A-Z0-9]+/g, "_");
+    const sess = (cloudSettings.session || "2026-27").trim().toUpperCase().replace(/[^A-Z0-9]+/g, "_");
+    return `${exam}_${sess}`;
+}
+
+function getStudentMarksForActiveTerminal(student) {
+    if (!student) return {};
+    const termKey = getActiveTerminalKey();
+    if (student.terminalResults && student.terminalResults[termKey] && student.terminalResults[termKey].marks) {
+        return student.terminalResults[termKey].marks;
+    }
+    if (!student.terminalResults && student.marks && termKey === "FIRST_TERMINAL_EXAMINATION_2026_27") {
+        return student.marks;
+    }
+    return {};
+}
+
+function getStudentAttendanceForActiveTerminal(student) {
+    if (!student) return {};
+    const termKey = getActiveTerminalKey();
+    if (student.terminalResults && student.terminalResults[termKey] && student.terminalResults[termKey].attendance) {
+        return student.terminalResults[termKey].attendance;
+    }
+    if (!student.terminalResults && student.attendance && termKey === "FIRST_TERMINAL_EXAMINATION_2026_27") {
+        return student.attendance;
+    }
+    return {};
+}
+
+// ==================== REAL-TIME FIRESTORE SYNC ====================
+function initCloudSync() {
+    const syncBadge = document.getElementById("cloudSyncText");
+
+    onSnapshot(doc(db, "settings", "portalConfig"), (docSnap) => {
+        if (docSnap.exists()) {
+            cloudSettings = { ...cloudSettings, ...docSnap.data() };
+        }
+        updatePortalHeader();
+        renderCornerNoticeBoard();
+        checkResultPublicStatus();
+        syncAdmitCardBanner();
+        renderPublicToppers();
+
+        if (syncBadge) syncBadge.innerText = "Cloud Live • Synced";
+    }, (error) => {
+        console.error("Settings sync error:", error);
+        if (syncBadge) syncBadge.innerText = "Offline Mode";
+    });
+
+    onSnapshot(collection(db, "students"), (querySnapshot) => {
+        cloudStudentsCache = [];
+        querySnapshot.forEach((docItem) => {
+            cloudStudentsCache.push({ docId: docItem.id, ...docItem.data() });
+        });
+        renderPublicToppers();
+    });
+}
+
+function updatePortalHeader() {
+    const sName = cloudSettings.schoolName || "SMART PUBLIC SCHOOL";
+    const sBranch = cloudSettings.schoolBranch || "ANDHARKOTHA";
+    const examBanner = `${cloudSettings.examName || "FIRST TERMINAL EXAMINATION"} ${cloudSettings.session || "2026-27"}`.trim();
+
+    document.getElementById("publicSchoolName").innerText = sName;
+    document.getElementById("publicBranch").innerText = sBranch;
+    document.getElementById("publicExamHeading").innerText = examBanner;
+    document.getElementById("footerSchoolName").innerText = `${sName} ${sBranch}`;
+}
+
+function renderCornerNoticeBoard() {
+    const isNoticeLive = cloudSettings.noticeLive === true;
+    const title = cloudSettings.noticeTitle || "📢 SCHOOL NOTICE";
+    const content = (cloudSettings.noticeContent || "").trim();
+    const pingBadge = document.getElementById("noticePingBadge");
+
+    if (isNoticeLive && content !== "") {
+        document.getElementById("popoverNoticeTitle").innerText = title;
+        document.getElementById("popoverNoticeContent").innerText = content;
+        if (pingBadge) pingBadge.style.display = "inline-block";
+    } else {
+        document.getElementById("popoverNoticeTitle").innerText = "📢 NOTICE BOARD";
+        document.getElementById("popoverNoticeContent").innerText = "वर्तमान में कोई नई सूचना उपलब्ध नहीं है।";
+        if (pingBadge) pingBadge.style.display = "none";
+    }
+}
+
+// Live Admit Card Banner controlled directly from teacher-admit.html
+function syncAdmitCardBanner() {
+    const banner = document.getElementById("admitLiveBanner");
+    if (!banner) return;
+    const isAdmitLive = cloudSettings.publishAdmitCard !== false;
+    const isResultViewOpen = document.getElementById("result").innerHTML !== "";
+
+    if (isAdmitLive && !isResultViewOpen) {
+        banner.style.display = "flex";
+    } else {
+        banner.style.display = "none";
+    }
+}
+
+function checkResultPublicStatus() {
+    const isPublic = cloudSettings.publishResultPortal !== false;
+    const searchSection = document.getElementById("searchSection");
+    const comingSoonSection = document.getElementById("comingSoonSection");
+
+    if (document.getElementById("result").innerHTML !== "") return;
+
+    if (isPublic) {
+        searchSection.style.display = "block";
+        comingSoonSection.style.display = "none";
+    } else {
+        searchSection.style.display = "none";
+        comingSoonSection.style.display = "block";
+    }
+}
+
+// ==================== STUDENT LOOKUP & MARKSHEET ====================
+function makeStudentDocId(cls, roll) {
+    return `${cls.trim().toUpperCase().replace(/\s+/g, "_")}_ROLL_${String(roll).trim()}`;
+}
+
+async function findStudentInCloud(cls, roll) {
+    const cleanCls = cls.trim().toUpperCase();
+    const cleanRoll = String(roll).trim();
+
+    let found = cloudStudentsCache.find(
+        s => String(s.roll).trim() === cleanRoll && String(s.cls).trim().toUpperCase() === cleanCls
+    );
+    if (found) return found;
+
+    const docSnap = await getDoc(doc(db, "students", makeStudentDocId(cleanCls, cleanRoll)));
+    if (docSnap.exists()) return { docId: docSnap.id, ...docSnap.data() };
+
+    const q = query(collection(db, "students"), where("cls", "==", cleanCls), where("roll", "==", cleanRoll));
+    const qSnap = await getDocs(q);
+    if (!qSnap.empty) return { docId: qSnap.docs[0].id, ...qSnap.docs[0].data() };
+
+    return null;
+}
+
+function calculateGradeAndDivision(percent, isAbsent) {
+    if (isAbsent) return { grade: "F", division: "FAIL" };
+    const p = Number(percent);
+    if (p >= 80) return { grade: "A+", division: "1st Division (Distinction)" };
+    if (p >= 60) return { grade: "A", division: "1st Division" };
+    if (p >= 45) return { grade: "B", division: "2nd Division" };
+    if (p >= 33) return { grade: "C", division: "3rd Division" };
+    return { grade: "D", division: "Needs Improvement" };
+}
+
+function formatSignatureName(name) {
+    if (!name) return "Ehtesab";
+    return name.trim().split(" ").map(p => p.charAt(0).toUpperCase() + p.slice(1).toLowerCase()).join(" ");
+}
+
+window.checkResult = async function() {
+    const roll = document.getElementById("roll").value.trim();
+    const cls = document.getElementById("class").value;
+
+    if (!cls || !roll) {
+        showPopup("error", "Missing Info", "कृपया क्लास और रोल नंबर दोनों चुनें!");
+        return;
+    }
+
+    const btn = document.getElementById("checkResultBtn");
+    btn.disabled = true;
+    setGlobalLoading(true, "Firebase से रिजल्ट डेटा खोजा जा रहा है...");
+
+    let student = null;
+    try {
+        student = await findStudentInCloud(cls, roll);
+    } catch (e) {
+        setGlobalLoading(false);
+        btn.disabled = false;
+        showPopup("error", "Database Error", e.message || "डेटाबेस से जुड़ने में त्रुटि हुई।");
+        return;
+    }
+
+    setGlobalLoading(false);
+    btn.disabled = false;
+
+    if (!student) {
+        showPopup("error", "Result Not Found", `क्लास ${cls} और रोल नंबर ${roll} का कोई रिजल्ट डेटाबेस में नहीं मिला!`);
+        return;
+    }
+
+    const activeMarks = getStudentMarksForActiveTerminal(student);
+    const activeAttendance = getStudentAttendanceForActiveTerminal(student);
+    const examTitle = `${cloudSettings.examName || "FIRST TERMINAL EXAMINATION"} (${cloudSettings.session || "2026-27"})`;
+    const schoolFullTitle = `${cloudSettings.schoolName || "SMART PUBLIC SCHOOL"} ${cloudSettings.schoolBranch || "ANDHARKOTHA"}`.trim();
+
+    if (!activeMarks || Object.keys(activeMarks).length === 0) {
+        showPopup("info", "Result Not Uploaded Yet", `${student.name} (Roll: ${student.roll}) का ${examTitle} का रिजल्ट अभी अपलोड नहीं किया गया है।`);
+        return;
+    }
+
+    const isNurseryType = student.cls.includes("NURSERY") || student.cls === "LKG" || student.cls === "UKG";
+    const config = isNurseryType ? fullMarksConfig.nursery : fullMarksConfig.senior;
+
+    let totalMarksObtained = 0;
+    let totalFullMarks = 0;
+    let isAbsentInAnySubject = false;
+
+    let tableRows = "";
+    for (let sub in config) {
+        const fm = config[sub];
+        totalFullMarks += fm;
+        const val = activeMarks[sub];
+        if (val === "" || val === null || val === undefined || isNaN(val)) {
+            isAbsentInAnySubject = true;
+            tableRows += `<tr><td style="text-align:left; padding-left:12px;">${sub.toUpperCase()}</td><td style="color:#dc2626; font-weight:bold;">ABSENT</td><td>${fm}</td></tr>`;
+        } else {
+            const m = Number(val);
+            totalMarksObtained += m;
+            tableRows += `<tr><td style="text-align:left; padding-left:12px;">${sub.toUpperCase()}</td><td>${m}</td><td>${fm}</td></tr>`;
+        }
+    }
+
+    const percent = ((totalMarksObtained / totalFullMarks) * 100).toFixed(2);
+    const rawTeacherName = (student.teacher || "MD EHTESAB").toUpperCase();
+    const cursiveTeacherSign = formatSignatureName(rawTeacherName);
+    const controllerName = (cloudSettings.controllerName || "SAHIL AKHTAR").toUpperCase();
+    const cursivePrincipalSign = formatSignatureName(controllerName);
+    const academicEval = calculateGradeAndDivision(percent, isAbsentInAnySubject);
+
+    const resultStatusHTML = isAbsentInAnySubject
+        ? `<th colspan="2">RESULT STATUS</th><th class="fail">FAIL (ABSENT)</th>`
+        : `<th colspan="2">RESULT STATUS</th><th class="pass">PASS (${academicEval.division})</th>`;
+
+    let attendanceRowHTML = "";
+    if (activeAttendance && activeAttendance.present && activeAttendance.total) {
+        const attPct = Math.round((Number(activeAttendance.present) / Number(activeAttendance.total)) * 100);
+        attendanceRowHTML = `<tr><th colspan="2">ATTENDANCE RECORD</th><th><b>${activeAttendance.present} / ${activeAttendance.total} Days (${attPct}%)</b></th></tr>`;
+    }
+
+    document.getElementById("result").innerHTML = `
+        <div class="a4-print-box">
+            <div class="mark-sheet" id="printableMarksheet">
+                <div class="watermark-seal">
+                    <div class="wm-title">${cloudSettings.schoolName || "SMART PUBLIC SCHOOL"}</div>
+                    <div class="wm-core">OFFICIAL SEAL</div>
+                    <div class="wm-title">${cloudSettings.schoolBranch || "ANDHARKOTHA"}</div>
+                </div>
+
+                <div class="mark-sheet-content">
+                    <div class="marksheet-header-flex">
+                        <img src="Screenshot_20260724-185055.jpg" style="width:62px; height:62px; border-radius:50%; object-fit:cover;" onerror="this.style.display='none'">
+                        <div class="header-center">
+                            <h2 style="margin:0; color:#0f296e; font-size:17.5px; font-weight:800;">${schoolFullTitle}</h2>
+                            <p style="margin:2px 0; font-size:12.5px; font-weight:bold; color:#ea580c;">${examTitle}</p>
+                            <p style="margin:0; font-size:10.5px; color:#64748b; letter-spacing:1px;">ACADEMIC PERFORMANCE REPORT</p>
+                        </div>
+                        <div class="qr-box" id="studentQrCode" title="Scan to Verify Result"></div>
+                    </div>
+
+                    <div class="info-grid">
+                        <div><b>STUDENT:</b> ${student.name.toUpperCase()}</div>
+                        <div><b>ROLL NO:</b> ${student.roll}</div>
+                        <div><b>FATHER:</b> ${student.father.toUpperCase()}</div>
+                        <div><b>CLASS:</b> ${student.cls.toUpperCase()}</div>
+                    </div>
+
+                    <table>
+                        <tr><th style="text-align:left; padding-left:12px;">SUBJECT</th><th>MARKS OBTAINED</th><th>FULL MARKS</th></tr>
+                        ${tableRows}
+                        <tr><th>TOTAL MARKS</th><th><b>${totalMarksObtained}</b></th><th><b>${totalFullMarks}</b></th></tr>
+                        <tr><th colspan="2">PERCENTAGE & GRADE</th><th><b>${percent}% &nbsp;(GRADE: ${academicEval.grade})</b></th></tr>
+                        ${attendanceRowHTML}
+                        <tr>${resultStatusHTML}</tr>
+                    </table>
+
+                    <div class="sign-section">
+                        <div class="sign-block">
+                            <div class="cursive-sign-teacher">${cursiveTeacherSign}</div>
+                            <div class="sign-line"></div>
+                            CLASS TEACHER<br>
+                            <span style="font-size:10px; color:#475569;">(${rawTeacherName})</span>
+                        </div>
+
+                        <div class="sign-block">
+                            <div class="official-seal-stamp">
+                                ${cloudSettings.schoolName || "SMART PUBLIC SCHOOL"}<br>***<br>VERIFIED
+                            </div>
+                        </div>
+
+                        <div class="sign-block">
+                            <div class="cursive-sign-principal">${cursivePrincipalSign}</div>
+                            <div class="sign-line"></div>
+                            PRINCIPAL<br>
+                            <span style="font-size:10px; color:#475569;">(${controllerName})</span>
+                        </div>
+                    </div>
+
+                    <div style="margin-top:16px; font-size:9.5px; color:#64748b; text-align:center; border-top:1px dashed #cbd5e1; padding-top:4px;">
+                        Cloud verified official marksheet • Security Hash: SPS-${student.roll}-${totalMarksObtained} • Date: ${new Date().toLocaleDateString('en-GB')}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="result-actions-row no-print">
+            <button type="button" class="btn-sub" onclick="downloadPDFMarksheet('${student.name}', '${student.roll}')" style="background:#16a34a;">📥 Download PDF</button>
+            <button type="button" class="btn-sub" onclick="window.print()" style="background:#0f296e;">🖨️ Print Result</button>
+            <button type="button" class="btn-sub" onclick="resetResultSearchView()" style="background:#64748b;">🔙 Back</button>
+        </div>
+    `;
+
+    const qrData = `${schoolFullTitle} RESULT\nExam: ${examTitle}\nName: ${student.name}\nClass: ${student.cls} | Roll: ${student.roll}\nMarks: ${totalMarksObtained}/${totalFullMarks} (${percent}%)`;
+    new QRCode(document.getElementById("studentQrCode"), {
+        text: qrData,
+        width: 64,
+        height: 64,
+        colorDark: "#0f296e",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.M
+    });
+
+    document.getElementById("searchSection").style.display = "none";
+    document.getElementById("publicToppersContainer").style.display = "none";
+    document.getElementById("admitLiveBanner").style.display = "none";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+};
+
+window.resetResultSearchView = function() {
+    document.getElementById("result").innerHTML = "";
+    checkResultPublicStatus();
+    syncAdmitCardBanner();
+    renderPublicToppers();
+};
+
+window.downloadPDFMarksheet = function(studentName, rollNo) {
+    const element = document.getElementById("printableMarksheet");
+    const opt = {
+        margin: [8, 8, 8, 8],
+        filename: `${studentName.replace(/\s+/g, "_")}_Roll_${rollNo}_Marksheet.pdf`,
+        image: { type: "jpeg", quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true, backgroundColor: "#ffffff", scrollY: 0 },
+        jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
+    };
+    html2pdf().set(opt).from(element).save();
+};
+
+// ==================== TOP 3 SCHOOL TOPPERS HALL OF FAME ====================
+function renderPublicToppers() {
+    const container = document.getElementById("publicToppersContainer");
+    if (!container) return;
+
+    if (document.getElementById("result").innerHTML !== "" || cloudSettings.publishToppers !== true || cloudStudentsCache.length === 0) {
+        container.style.display = "none";
+        return;
+    }
+
+    const evaluatedStudents = cloudStudentsCache.map(student => {
+        const marks = getStudentMarksForActiveTerminal(student);
+        if (Object.keys(marks).length === 0) return { ...student, hasAbsent: true, percent: 0 };
+
+        const isNurseryType = student.cls.includes("NURSERY") || student.cls === "LKG" || student.cls === "UKG";
+        const config = isNurseryType ? fullMarksConfig.nursery : fullMarksConfig.senior;
+
+        let totalObtained = 0;
+        let totalFull = 0;
+        let hasAbsent = false;
+
+        for (let sub in config) {
+            totalFull += config[sub];
+            const val = marks[sub];
+            if (val === "" || val === null || val === undefined || isNaN(val)) {
+                hasAbsent = true;
+            } else {
+                totalObtained += Number(val);
+            }
+        }
+        const percent = Number(((totalObtained / totalFull) * 100).toFixed(2));
+        return { ...student, totalObtained, totalFull, percent, hasAbsent };
+    });
+
+    const passedStudents = evaluatedStudents.filter(s => !s.hasAbsent);
+    passedStudents.sort((a, b) => b.percent - a.percent);
+    const top3 = passedStudents.slice(0, 3);
+
+    if (top3.length === 0) {
+        container.style.display = "none";
+        return;
+    }
+
+    let html = `
+        <div style="text-align:center;">
+            <span style="font-size:26px;">🏆</span>
+            <h3 style="margin:2px 0; color:#b45309; font-size:18px; font-weight:800;">SCHOOL TOPPERS HALL OF FAME</h3>
+            <p style="margin:0; font-size:12px; color:#64748b; font-weight:600;">Top 3 Position Holders Across School</p>
+        </div>
+        <div class="toppers-grid">
+    `;
+
+    top3.forEach((s, idx) => {
+        const cardCls = idx === 0 ? "topper-card-1st" : (idx === 1 ? "topper-card-2nd" : "topper-card-3rd");
+        const pillCls = idx === 0 ? "pill-1" : (idx === 1 ? "pill-2" : "pill-3");
+        const medal = idx === 0 ? "🥇 1ST RANK" : (idx === 1 ? "🥈 2ND RANK" : "🥉 3RD RANK");
+
+        html += `
+            <div class="${cardCls}">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <span class="topper-pill ${pillCls}">${medal}</span>
+                    <strong style="font-size:17px; color:#0f296e;">${s.percent}%</strong>
+                </div>
+                <div style="font-size:15px; font-weight:800; color:#0f172a; margin:8px 0 3px 0;">${s.name}</div>
+                <div style="font-size:12px; color:#475569; font-weight:600;">${s.cls} • Roll: ${s.roll}</div>
+                <div style="font-size:11.5px; color:#64748b; margin-top:2px;">Marks: <b>${s.totalObtained}/${s.totalFull}</b></div>
+            </div>
+        `;
+    });
+
+    html += `</div>`;
+    container.innerHTML = html;
+    container.style.display = "block";
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+    initCloudSync();
+});
+</script>
+
+</body>
+</html>
