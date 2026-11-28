@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Smart Public School Andharkotha - Official Result Portal</title>
+<title>Smart Public School Andharkotha - Official Student Result Portal</title>
 
 <!-- Google Fonts for Cursive Pen Signatures & Modern UI -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -159,60 +159,6 @@ hr {
     to { transform: rotate(360deg); }
 }
 
-/* ================= ❌ ADMIN PANEL CLOSE (MINIMIZE) BUTTON ================= */
-.admin-top-controls {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.close-panel-btn {
-    background: #f1f5f9;
-    color: #0f172a;
-    border: 1.5px solid #cbd5e1;
-    width: auto;
-    padding: 7px 14px;
-    margin-top: 0;
-    font-size: 13.5px;
-    font-weight: 800;
-    border-radius: 10px;
-    box-shadow: none;
-}
-
-.close-panel-btn:hover {
-    background: #e2e8f0;
-    color: #dc2626;
-    border-color: #fca5a5;
-}
-
-.session-timer-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    background: #fef3c7;
-    color: #92400e;
-    border: 1px solid #fcd34d;
-    padding: 3px 10px;
-    border-radius: 20px;
-    font-size: 11px;
-    font-weight: 700;
-    margin-top: 4px;
-}
-
-/* ================= ✨ AUTO-FILL STATUS BADGE ================= */
-.autofill-banner {
-    display: none;
-    background: #dcfce7;
-    border: 1.5px solid #22c55e;
-    color: #15803d;
-    padding: 8px 12px;
-    border-radius: 8px;
-    font-size: 12.5px;
-    font-weight: 700;
-    margin-top: 10px;
-    animation: fadeInNotice 0.3s ease;
-}
-
 /* ================= 📢 DYNAMIC NOTICE BOARD STYLING ================= */
 .notice-box {
     background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
@@ -291,7 +237,7 @@ label {
     color: #334155;
 }
 
-select, input, textarea {
+select, input {
     width: 100%;
     padding: 12px 14px;
     margin-top: 6px;
@@ -304,7 +250,7 @@ select, input, textarea {
     background-color: #f8fafc;
 }
 
-select:focus, input:focus, textarea:focus {
+select:focus, input:focus {
     outline: none;
     border-color: var(--primary);
     background-color: #ffffff;
@@ -370,28 +316,6 @@ button:disabled {
         transform: scale(1);
         box-shadow: 0 0 12px rgba(0, 68, 204, 0.6), 0 0 25px rgba(96, 165, 250, 0.4);
     }
-}
-
-/* 🎫 LINK BUTTON TO SEPARATE ADMIT CARD PAGE (admit.html) */
-.admit-page-link-btn {
-    background: linear-gradient(135deg, #ff9800 0%, #e65100 100%) !important;
-    color: #ffffff !important;
-    font-weight: 800 !important;
-    font-size: 15px !important;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    text-decoration: none;
-    padding: 13px;
-    border-radius: 10px;
-    margin-top: 14px;
-    box-shadow: 0 6px 14px rgba(230, 81, 0, 0.25);
-    transition: transform 0.2s ease;
-}
-
-.admit-page-link-btn:hover {
-    transform: translateY(-1px);
 }
 
 /* ================= TOP 3 VIBRANT & COLORFUL CARDS ================= */
@@ -700,42 +624,6 @@ td {
     font-weight: 700;
 }
 
-.card-box {
-    background: #f8fafc;
-    padding: 18px;
-    border-radius: 12px;
-    margin-top: 18px;
-    border: 1px solid #e2e8f0;
-}
-
-.stats-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    margin-top: 15px;
-}
-
-.stat-card {
-    background: white;
-    padding: 12px;
-    border-radius: 10px;
-    text-align: center;
-    border: 1px solid #cbd5e1;
-}
-
-.stat-num {
-    font-size: 20px;
-    font-weight: 800;
-    color: var(--primary);
-}
-
-.stat-label {
-    font-size: 11px;
-    color: var(--text-muted);
-    font-weight: 600;
-    text-transform: uppercase;
-}
-
 /* CUSTOM MODAL */
 .custom-modal-overlay {
     position: fixed;
@@ -792,13 +680,8 @@ td {
     line-height: 1.5;
 }
 
-.modal-btn-row {
-    display: flex;
-    gap: 10px;
-}
-
 .modal-btn {
-    flex: 1;
+    width: 100%;
     padding: 10px;
     border-radius: 8px;
     font-size: 14.5px;
@@ -806,27 +689,8 @@ td {
     cursor: pointer;
     border: none;
     margin-top: 0;
-}
-
-.btn-primary-modal { background: var(--primary); color: white; }
-.btn-secondary-modal { background: #e2e8f0; color: #334155; }
-
-/* GOOGLE LOGIN BUTTON STYLING */
-.google-auth-btn {
-    background: #ffffff !important;
-    color: #1e293b !important;
-    border: 2px solid #cbd5e1 !important;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    font-weight: 700;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-}
-
-.google-auth-btn:hover {
-    background: #f8fafc !important;
-    border-color: #94a3b8 !important;
+    background: var(--primary);
+    color: white;
 }
 
 @keyframes fadeIn {
@@ -853,7 +717,7 @@ td {
         border: none !important;
         background: transparent !important;
     }
-    button, a, #mainFooter, #searchSection, .notice-box, .cloud-status-bar, .loading-overlay {
+    button, #mainFooter, #searchSection, .notice-box, .cloud-status-bar, .loading-overlay {
         display: none !important;
     }
     #printableMarksheet {
@@ -870,7 +734,7 @@ td {
 <!-- GLOBAL LOADING OVERLAY -->
 <div class="loading-overlay" id="globalLoadingOverlay">
     <div class="spinner-ring"></div>
-    <div id="globalLoadingText" style="font-size:15px; font-weight:700; letter-spacing:0.4px;">Loading from Firebase...</div>
+    <div id="globalLoadingText" style="font-size:15px; font-weight:700; letter-spacing:0.4px;">Loading Result...</div>
 </div>
 
 <!-- ================= STUDENT RESULT PORTAL VIEW ================= -->
@@ -942,306 +806,10 @@ td {
     <!-- 🏆 केवल टॉप 3 बच्चों के लिए सुपर-कलरफुल टॉपर लिस्ट 🏆 -->
     <div id="publicToppersContainer" style="margin-top: 25px; display:none;"></div>
 
-    <!-- 🎫 LINK TO DEDICATED ADMIT CARD PORTAL PAGE (admit.html) -->
-    <a href="admit.html" id="admitPortalNavBtn" class="admit-page-link-btn" style="display:none;">
-        <span>🎫</span>
-        <span>GO TO ADMIT CARD PORTAL →</span>
-    </a>
-
-    <!-- 🔒 TEACHER / ADMIN LOGIN BUTTON -->
-    <button type="button" onclick="openLogin()" id="loginTriggerBtn" style="background:#0d47a1; margin-top:14px;">🔒 Teacher / Admin Result Panel</button>
-
     <!-- FOOTER WITH DEVELOPER NAME -->
     <div class="footer" id="mainFooter">
         <div>© Smart Public School Andharkotha</div>
         <div class="dev-credit">Designed & Developed by <span>MD EHTESAB</span></div>
-    </div>
-</div>
-
-<!-- ================= TEACHER RESULT DASHBOARD VIEW ================= -->
-<div class="container" id="teacherDashboard" style="display:none; max-width: 720px;">
-    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px;">
-        <div>
-            <h2 style="color:#003399; font-size: 21px; margin:0; text-align:left;" id="dashboardTitle">👨‍🏫 Result Management Dashboard</h2>
-            <div id="loggedInAdminEmail" style="font-size:12px; color:#059669; font-weight:700; margin-top:2px;"></div>
-            <div class="session-timer-pill" id="adminSessionTimer">⏳ Auto-Logout in: 30:00</div>
-        </div>
-        <div class="admin-top-controls">
-            <button type="button" onclick="minimizeAdminPanel()" class="close-panel-btn" title="बिना लॉगआउट किए बाहर जाएं">✕ Close</button>
-            <button type="button" onclick="logoutTeacher()" style="background:#dc2626; width:auto; padding: 7px 14px; margin-top:0; font-size:13.5px;">Logout</button>
-        </div>
-    </div>
-    <hr>
-
-    <!-- DASHBOARD COUNTER STATS -->
-    <div class="stats-grid">
-        <div class="stat-card">
-            <div class="stat-num" id="statTotalStudents">0</div>
-            <div class="stat-label">Students</div>
-        </div>
-        <div class="stat-card">
-            <div class="stat-num" id="statTotalClasses">8</div>
-            <div class="stat-label">Classes</div>
-        </div>
-        <div class="stat-card">
-            <div class="stat-num" id="statPassRate">100%</div>
-            <div class="stat-label">Pass Rate</div>
-        </div>
-    </div>
-
-    <!-- EXAM & TERMINAL EDIT SECTION -->
-    <div class="card-box" style="border-left: 5px solid #003399; background:#eff6ff;">
-        <h3 style="margin-top:0; color:#003399;">⚙️ Active Exam & Terminal Settings (परीक्षा व सेशन चुनें)</h3>
-        <p style="font-size: 13px; color: #555; margin-bottom: 10px;">
-            यहाँ से <b>First Terminal, Second Terminal, Third Terminal</b> या <b>Annual Exam</b> चुनें। नया टर्मिनल चुनने पर मार्क्स बॉक्स खाली रहेंगे और छात्र का नाम व पिता का नाम अपने-आप (Auto-Fill) भर जाएगा!
-        </p>
-        
-        <label>Exam / Terminal Name</label>
-        <select id="settingExamSelect" onchange="onTerminalDropdownChange(this.value)">
-            <option value="FIRST TERMINAL EXAMINATION">FIRST TERMINAL EXAMINATION</option>
-            <option value="SECOND TERMINAL EXAMINATION">SECOND TERMINAL EXAMINATION</option>
-            <option value="THIRD TERMINAL EXAMINATION">THIRD TERMINAL EXAMINATION</option>
-            <option value="ANNUAL EXAMINATION">ANNUAL EXAMINATION</option>
-            <option value="HALF YEARLY EXAMINATION">HALF YEARLY EXAMINATION</option>
-            <option value="CUSTOM">OTHER / CUSTOM TYPE...</option>
-        </select>
-
-        <div id="customExamDiv" style="display:none;">
-            <label>Custom Examination Name</label>
-            <input type="text" id="settingExamCustom" placeholder="ENTER EXAMINATION TITLE" oninput="onCustomExamInput()" onblur="this.value = this.value.toUpperCase()">
-        </div>
-
-        <label>Academic Session / Year</label>
-        <input type="text" id="settingSession" placeholder="e.g. 2026-27" onblur="this.value = this.value.toUpperCase()">
-
-        <button type="button" onclick="saveExamSettings()" style="background:#003399; margin-top:12px;">💾 Save Active Terminal Settings</button>
-    </div>
-
-    <!-- ADD / EDIT STUDENT RESULT & ATTENDANCE (WITH SMART AUTO-FILL) -->
-    <div class="card-box" style="margin-top: 20px; border-left: 5px solid #16a34a;">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
-            <h3 id="formHeading" style="margin:0; color:#333;">Add / Edit Student Result</h3>
-            <span id="activeTerminalBadge" style="background:#dbeafe; color:#1e40af; padding:4px 10px; border-radius:20px; font-size:11px; font-weight:800;">FIRST TERMINAL</span>
-        </div>
-        <p style="font-size:12.5px; color:#475569; margin:6px 0 0 0;">
-            💡 <b>स्मार्ट ऑटो-फिल:</b> पहले <b>Class</b> और <b>Roll Number</b> डालें—छात्र का नाम और पिता का नाम अपने-आप भर जाएगा! नए टर्मिनल के लिए मार्क्स बॉक्स खाली रहेंगे ताकि आप सीधे नए मार्क्स भर सकें।
-        </p>
-        
-        <input type="hidden" id="editDocId" value="">
-
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-            <div>
-                <label>1. Select Class *</label>
-                <select id="newClass" onchange="handleClassOrRollChange()">
-                    <option value="">-- SELECT CLASS --</option>
-                    <option>NURSERY A</option> 
-                    <option>NURSERY B</option>
-                    <option>NURSERY C</option>
-                    <option>LKG</option>
-                    <option>UKG</option>
-                    <option>CLASS 1</option>
-                    <option>CLASS 2</option>
-                    <option>CLASS 3</option>
-                </select>
-            </div>
-            <div>
-                <label>2. Roll Number *</label>
-                <input type="number" id="newRoll" placeholder="ENTER ROLL NO." oninput="handleClassOrRollChange()">
-            </div>
-        </div>
-
-        <!-- AUTO-FILL NOTIFICATION BANNER -->
-        <div id="autoFillStatusBanner" class="autofill-banner"></div>
-
-        <label>Student Name *</label>
-        <input type="text" id="newName" placeholder="ENTER STUDENT NAME (e.g. RAMESH KUMAR)" onblur="this.value = this.value.toUpperCase()">
-
-        <label>Father's Name *</label>
-        <input type="text" id="newFather" placeholder="ENTER FATHER'S NAME" onblur="this.value = this.value.toUpperCase()">
-
-        <label>Class Teacher Name *</label>
-        <select id="newTeacher">
-            <option value="">-- SELECT CLASS TEACHER --</option>
-        </select>
-
-        <!-- 📅 ATTENDANCE TRACKING INPUTS -->
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; background:#eff6ff; padding:10px; border-radius:8px; margin-top:14px; border:1px solid #bfdbfe;">
-            <div>
-                <label style="margin-top:0; color:#1e40af;">Days Present (उपस्थिति)</label>
-                <input type="number" id="newDaysPresent" min="0" placeholder="e.g. 185">
-            </div>
-            <div>
-                <label style="margin-top:0; color:#1e40af;">Total Working Days (कुल दिन)</label>
-                <input type="number" id="newTotalDays" min="0" placeholder="e.g. 200">
-            </div>
-        </div>
-
-        <div id="nurserySubjects" style="display:none;">
-            <h4 style="margin: 15px 0 5px 0; color:#003399;">Enter Terminal Marks (Leave blank if Absent)</h4>
-            <label>English (Full Marks: 100)</label><input type="number" id="n_eng" min="0" max="100" placeholder="0 - 100">
-            <label>Hindi (Full Marks: 100)</label><input type="number" id="n_hin" min="0" max="100" placeholder="0 - 100">
-            <label>Mathematics (Full Marks: 100)</label><input type="number" id="n_mat" min="0" max="100" placeholder="0 - 100">
-            <label>Urdu (Full Marks: 100)</label><input type="number" id="n_urd" min="0" max="100" placeholder="0 - 100">
-            <label>Speaking (Full Marks: 25)</label><input type="number" id="n_spk" min="0" max="25" placeholder="0 - 25">
-            <label>Arabic (Full Marks: 25)</label><input type="number" id="n_arb" min="0" max="25" placeholder="0 - 25">
-            <label>Drawing (Full Marks: 25)</label><input type="number" id="n_drw" min="0" max="25" placeholder="0 - 25">
-            <label>Dictation (Full Marks: 25)</label><input type="number" id="n_dct" min="0" max="25" placeholder="0 - 25">
-        </div>
-
-        <div id="seniorSubjects" style="display:none;">
-            <h4 style="margin: 15px 0 5px 0; color:#003399;">Enter Terminal Marks (Leave blank if Absent)</h4>
-            <label>English (Full Marks: 100)</label><input type="number" id="s_eng" min="0" max="100" placeholder="0 - 100">
-            <label>Hindi (Full Marks: 100)</label><input type="number" id="s_hin" min="0" max="100" placeholder="0 - 100">
-            <label>Mathematics (Full Marks: 100)</label><input type="number" id="s_mat" min="0" max="100" placeholder="0 - 100">
-            <label>Urdu (Full Marks: 100)</label><input type="number" id="s_urd" min="0" max="100" placeholder="0 - 100">
-            <label>Science (Full Marks: 100)</label><input type="number" id="s_sci" min="0" max="100" placeholder="0 - 100">
-            <label>SST (Full Marks: 100)</label><input type="number" id="s_sst" min="0" max="100" placeholder="0 - 100">
-            <label>Computer (Full Marks: 75)</label><input type="number" id="s_cmp" min="0" max="75" placeholder="0 - 75">
-            <label>GK (Full Marks: 25)</label><input type="number" id="s_gk" min="0" max="25" placeholder="0 - 25">
-            <label>Speaking (Full Marks: 25)</label><input type="number" id="s_spk" min="0" max="25" placeholder="0 - 25">
-            <label>Arabic (Full Marks: 25)</label><input type="number" id="s_arb" min="0" max="25" placeholder="0 - 25">
-            <label>Drawing (Full Marks: 25)</label><input type="number" id="s_drw" min="0" max="25" placeholder="0 - 25">
-            <label>Dictation (Full Marks: 25)</label><input type="number" id="s_dct" min="0" max="25" placeholder="0 - 25">
-        </div>
-
-        <button type="button" onclick="saveStudentResult()" id="saveBtn" style="background:#16a34a; margin-top:20px;">💾 Save & Upload Result to Cloud</button>
-        <button type="button" onclick="resetForm()" id="cancelBtn" style="background:gray; margin-top:10px; display:none;">Clear / Cancel Edit</button>
-    </div>
-
-    <!-- 📢 NOTICE BOARD MANAGER -->
-    <div class="card-box" style="border-left: 5px solid #d97706; background:#fffbeb;">
-        <h3 style="margin-top:0; color:#b45309;">📢 School Notice Board Manager (अभिभावक सूचना)</h3>
-        <p style="font-size: 13px; color: #555; margin-bottom: 8px;">यहाँ से आप होमपेज पर अभिभावकों और बच्चों के लिए कोई भी नया नोटिस लिख सकते हैं:</p>
-        
-        <label>Notice Heading / Title</label>
-        <input type="text" id="adminNoticeTitle" placeholder="e.g. जरूरी सूचना / NOTICE FOR PARENTS">
-
-        <label>Notice Message / Description</label>
-        <textarea id="adminNoticeContent" rows="3" placeholder="e.g. प्रिय अभिभावक, प्रथम सत्र परीक्षा का परिणाम घोषित कर दिया गया है। कृपया अपने बच्चे का रिजल्ट चेक करें..."></textarea>
-
-        <div style="display:flex; gap:10px; margin-top:12px;">
-            <button type="button" onclick="saveNotice(true)" style="background:#d97706; margin-top:0;">📢 Publish Notice</button>
-            <button type="button" onclick="saveNotice(false)" style="background:#dc2626; margin-top:0;">🔒 Hide Notice</button>
-        </div>
-    </div>
-
-    <!-- 🌐 RESULT PUBLIC / COMING SOON PORTAL CONTROL -->
-    <div class="card-box" style="border-left: 5px solid #003399; background:#eff6ff;">
-        <h3 style="margin-top:0; color:#003399;">🌐 Result Public / Coming Soon Control</h3>
-        <p style="font-size: 13px; color: #555; margin-bottom: 8px;">जब तक आप रिजल्ट पब्लिक नहीं करेंगे तब तक होमपेज पर "Coming Soon" दिखेगा:</p>
-        <div style="display:flex; gap:10px;">
-            <button type="button" onclick="togglePublishResult(true)" style="background:#16a34a; margin-top:0;">📢 Publish Result Live (सभी के लिए खोलें)</button>
-            <button type="button" onclick="togglePublishResult(false)" style="background:#dc2626; margin-top:0;">🔒 Hide Result (Coming Soon दिखाएं)</button>
-        </div>
-    </div>
-
-    <!-- 🎫 ADMIT CARD PORTAL LINK VISIBILITY CONTROL -->
-    <div class="card-box" style="border-left: 5px solid #ff9800; background:#fff7ed;">
-        <h3 style="margin-top:0; color:#e65100;">🎫 Admit Card Page Button Control</h3>
-        <p style="font-size: 13px; color: #555; margin-bottom: 10px;">यहाँ से तय करें कि रिजल्ट होमपेज पर <b>ADMIT CARD PORTAL</b> का बटन दिखे या छिपा रहे:</p>
-        <div style="display:flex; gap:10px;">
-            <button type="button" onclick="togglePublishAdmit(true)" style="background:#16a34a; margin-top:0;">📢 Show Admit Card Button</button>
-            <button type="button" onclick="togglePublishAdmit(false)" style="background:#dc2626; margin-top:0;">🔒 Hide Admit Card Button</button>
-        </div>
-    </div>
-
-    <!-- 👨‍🏫 MANAGE CLASS TEACHERS (ADD / DELETE) -->
-    <div class="card-box" style="border-left: 5px solid #0284c7; background:#f0f9ff;">
-        <h3 style="margin-top:0; color:#0284c7;">👨‍🏫 Manage Class Teachers (नया टीचर जोड़ें)</h3>
-        <p style="font-size: 13px; color: #555; margin-bottom: 8px;">यहाँ से आप नया क्लास टीचर जोड़ सकते हैं या हटा सकते हैं:</p>
-        
-        <div style="display:flex; gap:8px;">
-            <input type="text" id="addTeacherInput" placeholder="ENTER NEW TEACHER NAME" style="margin-top:0;" onblur="this.value = this.value.toUpperCase()">
-            <button type="button" onclick="addNewTeacher()" style="width:auto; margin-top:0; padding:10px 18px; background:#0284c7; white-space:nowrap;">➕ Add</button>
-        </div>
-
-        <div style="margin-top:12px;">
-            <label style="margin-top:0; font-size:12px; color:#64748b;">Current Active Teachers (हटाने के लिए नाम पर क्लिक करें):</label>
-            <div id="activeTeachersBadges" style="display:flex; flex-wrap:wrap; gap:6px; margin-top:6px;"></div>
-        </div>
-    </div>
-
-    <!-- CLASS-WISE MERIT & TOPPER ANALYSIS SECTION -->
-    <div class="card-box" style="border-left: 5px solid #16a34a; background:#f0fdf4;">
-        <h3 style="margin-top:0; color:#16a34a;">🏅 Class-Wise Toppers & Merit Sheet (क्लास अनुसार टॉपर)</h3>
-        <p style="font-size: 13px; color: #555; margin-bottom: 8px;">यहाँ क्लास चुनें और उस क्लास की 1st, 2nd, 3rd रैंक देखें व पूरी शीट PDF में डाउनलोड करें:</p>
-        
-        <label>Select Class for Topper Sheet</label>
-        <select id="analysisClassSelect" onchange="renderClassWiseToppers()">
-            <option value="">-- CHOOSE CLASS --</option>
-            <option>NURSERY A</option> 
-            <option>NURSERY B</option>
-            <option>NURSERY C</option>
-            <option>LKG</option>
-            <option>UKG</option>
-            <option>CLASS 1</option>
-            <option>CLASS 2</option>
-            <option>CLASS 3</option>
-        </select>
-
-        <div id="classTopperDisplay" style="margin-top: 15px; display:none;"></div>
-    </div>
-
-    <!-- OVERALL TOPPER CONTROL SECTION -->
-    <div class="card-box" style="margin-top: 20px; border-left: 5px solid #ff9800;">
-        <h3 style="margin-top:0; color:#003399;">🏆 Overall School Toppers Portal Control</h3>
-        <p style="font-size: 13px; color: #555;">यहाँ से आप तय कर सकते हैं कि होमपेज पर पैरेंट्स को पूरे स्कूल की टॉपर लिस्ट दिखाई दे या नहीं।</p>
-        <button type="button" onclick="togglePublishToppers(true)" style="background: #16a34a;">📢 Publish Toppers List for Parents</button>
-        <button type="button" onclick="togglePublishToppers(false)" style="background: #dc2626; margin-top: 10px;">🔒 Hide Toppers List from Parents</button>
-    </div>
-
-    <!-- TEACHER OVERALL TOPPERS VIEW -->
-    <button type="button" onclick="showTeacherToppers()" style="background:#ff9800; margin-top:20px; font-weight:bold;">📊 View Overall School Rankings (Teacher Only)</button>
-    <div id="teacherToppersResult" style="margin-top: 15px;"></div>
-
-    <!-- BACKUP / CODE EXPORT TOOL -->
-    <div class="card-box" style="margin-top: 20px;">
-        <h3 style="margin-top:0; color:#003399;">💾 Export Cloud Data Backup (डेटा बैकअप)</h3>
-        <p style="font-size:12.5px; color:#555;">क्लाउड डेटाबेस में मौजूद सभी छात्रों का डेटा JSON फॉर्मेट में कॉपी करें:</p>
-        <button type="button" onclick="exportCodeData()" style="background:#475569; padding:8px 12px; font-size:14px;">📋 Copy All Student Data to Clipboard</button>
-    </div>
-
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-top: 25px;">
-        <h3 style="margin:0;">All Cloud Students List (Edit Details / Marks)</h3>
-        <input type="text" id="dashboardSearch" placeholder="🔍 SEARCH STUDENT..." style="width:200px; padding:6px 10px; font-size:12px; margin-top:0;" oninput="filterDashboardTable()">
-    </div>
-    
-    <table>
-        <tr>
-            <th>Roll</th>
-            <th>Name & Father</th>
-            <th>Class</th>
-            <th>Action</th>
-        </tr>
-        <tbody id="dashboardTableBody"></tbody>
-    </table>
-
-    <div class="footer" style="margin-top:35px;">
-        <div>© Smart Public School Andharkotha</div>
-        <div class="dev-credit">Designed & Developed by <span>MD EHTESAB</span></div>
-    </div>
-</div>
-
-<!-- ================= SECURE GOOGLE ADMIN LOGIN MODAL ================= -->
-<div id="loginBox" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(15,23,42,0.65); backdrop-filter:blur(5px); z-index:9999;">
-    <div style="background:white; width:350px; padding:28px 24px; border-radius:18px; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); box-shadow: 0 25px 50px rgba(0,0,0,0.3); text-align:center;">
-        <div style="font-size:36px; margin-bottom:8px;">🔐</div>
-        <h2 style="color:#003399; margin:0 0 6px 0; font-size:20px;">Admin & Teacher Login</h2>
-        <p style="font-size:12.5px; color:#64748b; margin:0 0 18px 0; line-height:1.5;">
-            केवल अधिकृत स्कूल एडमिन ईमेल (<b>bananacricks.pvt.ltd@gmail.com</b>) से ही लॉगिन किया जा सकता है।
-        </p>
-
-        <button type="button" onclick="teacherGoogleLogin()" id="googleLoginBtn" class="google-auth-btn">
-            <svg width="20" height="20" viewBox="0 0 48 48">
-                <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
-                <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
-                <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
-                <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
-            </svg>
-            <span id="googleLoginBtnText">Sign in with Google</span>
-        </button>
-
-        <button type="button" onclick="closeLogin()" style="background:#e2e8f0; color:#334155; margin-top:12px;">Cancel / Close</button>
     </div>
 </div>
 
@@ -1251,33 +819,19 @@ td {
         <div class="modal-icon-badge" id="popupBadge">✓</div>
         <h3 class="modal-title" id="popupTitle">Success</h3>
         <p class="modal-msg" id="popupMsg">Your operation completed successfully.</p>
-        <div class="modal-btn-row">
-            <button type="button" class="modal-btn btn-secondary-modal" id="popupCancelBtn" style="display:none;" onclick="closePopup(false)">Cancel</button>
-            <button type="button" class="modal-btn btn-primary-modal" id="popupConfirmBtn" onclick="closePopup(true)">OK</button>
-        </div>
+        <button type="button" class="modal-btn" onclick="closePopup()">OK</button>
     </div>
 </div>
 
-<!-- ==================== FIREBASE SDK & APPLICATION LOGIC ==================== -->
+<!-- ==================== FIREBASE SDK & STUDENT RESULT LOGIC ==================== -->
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { 
-    getAuth, 
-    GoogleAuthProvider, 
-    signInWithPopup,
-    signInWithRedirect,
-    getRedirectResult,
-    signOut, 
-    onAuthStateChanged 
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { 
     getFirestore, 
     collection, 
     doc, 
     getDoc, 
     getDocs,
-    setDoc, 
-    deleteDoc, 
     query,
     where,
     onSnapshot 
@@ -1295,16 +849,10 @@ const firebaseConfig = {
 };
 
 const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
 const db = getFirestore(app);
-const googleProvider = new GoogleAuthProvider();
-googleProvider.setCustomParameters({ prompt: "select_account" });
-
-// 🔒 STRICT ADMIN SECURITY: केवल यही सत्यापित Gmail एडमिन पैनल एक्सेस कर सकता है
-const STRICT_ADMIN_EMAIL = "bananacricks.pvt.ltd@gmail.com";
 
 // ==================== 2. GLOBAL LOADING HELPER ====================
-function setGlobalLoading(show, text = "Loading from Firebase Cloud...") {
+function setGlobalLoading(show, text = "Loading Result...") {
     const overlay = document.getElementById("globalLoadingOverlay");
     const label = document.getElementById("globalLoadingText");
     if (!overlay) return;
@@ -1316,99 +864,24 @@ function setGlobalLoading(show, text = "Loading from Firebase Cloud...") {
     }
 }
 
-// ==================== 3. GLOBAL STATE & CONFIG ====================
+// ==================== 3. GLOBAL STATE & SUBJECT CONFIG ====================
 const fullMarksConfig = {
     nursery: { English: 100, Hindi: 100, Mathematics: 100, Urdu: 100, Speaking: 25, Arabic: 25, Drawing: 25, Dictation: 25 },
     senior: { English: 100, Hindi: 100, Mathematics: 100, Urdu: 100, Science: 100, SST: 100, Computer: 75, GK: 25, Speaking: 25, Arabic: 25, Drawing: 25, Dictation: 25 }
 };
-
-const defaultTeachersList = ["MD EHTESAB", "ABDUL ALIM", "TARIQUE", "HASSN"];
 
 let cloudStudentsCache = [];
 let cloudSettings = {
     examName: "FIRST TERMINAL EXAMINATION",
     session: "2026-27",
     publishResultPortal: true,
-    publishAdmitCard: true,
     publishToppers: false,
     noticeLive: false,
     noticeTitle: "📢 जरूरी सूचना (NOTICE FOR PARENTS)",
-    noticeContent: "",
-    teachers: [...defaultTeachersList]
+    noticeContent: ""
 };
-let isAdminAuthenticated = false;
-let currentAdminEmail = "";
 
-// ==================== 4. 30-MINUTE INACTIVITY AUTO-LOGOUT ENGINE ====================
-const INACTIVITY_TIMEOUT_MS = 30 * 60 * 1000; // 30 Minutes
-let inactivityDeadline = 0;
-let inactivityTimerInterval = null;
-
-function resetAdminActivityTimer() {
-    if (!isAdminAuthenticated) return;
-    inactivityDeadline = Date.now() + INACTIVITY_TIMEOUT_MS;
-    localStorage.setItem("sps_admin_last_active", String(Date.now()));
-}
-
-function startAdminSessionMonitor() {
-    stopAdminSessionMonitor();
-    resetAdminActivityTimer();
-
-    const activityEvents = ["click", "keydown", "mousemove", "touchstart", "scroll"];
-    activityEvents.forEach(evt => {
-        window.addEventListener(evt, resetAdminActivityTimer, { passive: true });
-    });
-
-    inactivityTimerInterval = setInterval(async () => {
-        if (!isAdminAuthenticated) {
-            stopAdminSessionMonitor();
-            return;
-        }
-        const remainingMs = inactivityDeadline - Date.now();
-        const timerBadge = document.getElementById("adminSessionTimer");
-        if (timerBadge && remainingMs > 0) {
-            const totalSecs = Math.floor(remainingMs / 1000);
-            const mins = String(Math.floor(totalSecs / 60)).padStart(2, "0");
-            const secs = String(totalSecs % 60).padStart(2, "0");
-            timerBadge.innerText = `⏳ Auto-Logout in: ${mins}:${secs}`;
-        }
-
-        if (remainingMs <= 0) {
-            stopAdminSessionMonitor();
-            await forceLogoutDueToTimeout();
-        }
-    }, 1000);
-}
-
-function stopAdminSessionMonitor() {
-    if (inactivityTimerInterval) {
-        clearInterval(inactivityTimerInterval);
-        inactivityTimerInterval = null;
-    }
-    const activityEvents = ["click", "keydown", "mousemove", "touchstart", "scroll"];
-    activityEvents.forEach(evt => {
-        window.removeEventListener(evt, resetAdminActivityTimer);
-    });
-}
-
-async function forceLogoutDueToTimeout() {
-    try {
-        await signOut(auth);
-    } catch (e) {
-        console.error(e);
-    }
-    isAdminAuthenticated = false;
-    currentAdminEmail = "";
-    localStorage.removeItem("sps_admin_last_active");
-    document.getElementById("teacherDashboard").style.display = "none";
-    document.getElementById("studentPortal").style.display = "block";
-    updateLoginTriggerButton();
-    syncAdmitNavButtonVisibility();
-    resetForm();
-    showPopup("info", "Session Expired (30 Min)", "🔒 सुरक्षा कारणों से 30 मिनट तक कोई गतिविधि न होने के कारण आपको ऑटोमेटिक लॉगआउट कर दिया गया है।");
-}
-
-// ==================== 5. STRICT TERMINAL-ISOLATED MARKS HELPERS ====================
+// ==================== 4. TERMINAL-ISOLATED MARKS HELPERS ====================
 function getActiveTerminalKey() {
     const exam = (cloudSettings.examName || "FIRST TERMINAL EXAMINATION").trim().toUpperCase().replace(/[^A-Z0-9]+/g, "_");
     const sess = (cloudSettings.session || "2026-27").trim().toUpperCase().replace(/[^A-Z0-9]+/g, "_");
@@ -1445,10 +918,11 @@ function getStudentAttendanceForActiveTerminal(student) {
     return {};
 }
 
-// ==================== 6. REAL-TIME FIRESTORE LISTENERS ====================
+// ==================== 5. REAL-TIME FIRESTORE SYNC ====================
 function initCloudSync() {
     const syncBadge = document.getElementById("cloudSyncText");
 
+    // 1. Listen to Portal Settings controlled by external Teacher Panel
     onSnapshot(doc(db, "settings", "portalConfig"), (docSnap) => {
         if (docSnap.exists()) {
             cloudSettings = { ...cloudSettings, ...docSnap.data() };
@@ -1456,14 +930,8 @@ function initCloudSync() {
         updatePortalHeader();
         renderNoticeBoard();
         checkResultPublicStatus();
-        syncAdmitNavButtonVisibility();
-        syncExamSettingsToForm();
-        renderTeacherDropdown();
         renderPublicToppers();
-        if (isAdminAuthenticated) {
-            updateDashboardStats();
-            renderClassWiseToppers();
-        }
+
         if (syncBadge) {
             syncBadge.innerText = "Firebase Cloud Connected • Live Sync";
             syncBadge.parentElement.style.color = "#059669";
@@ -1478,26 +946,16 @@ function initCloudSync() {
         }
     });
 
+    // 2. Listen to Students Collection for Instant Results & Toppers
     onSnapshot(collection(db, "students"), (querySnapshot) => {
         cloudStudentsCache = [];
         querySnapshot.forEach((docItem) => {
             cloudStudentsCache.push({ docId: docItem.id, ...docItem.data() });
         });
         renderPublicToppers();
-        if (isAdminAuthenticated) {
-            loadDashboardTable();
-            updateDashboardStats();
-            renderClassWiseToppers();
-        }
     }, (error) => {
         console.error("Students sync error:", error);
     });
-}
-
-async function updateCloudSettings(partialObj) {
-    if (!verifyAdminAccessOrAlert()) return;
-    cloudSettings = { ...cloudSettings, ...partialObj };
-    await setDoc(doc(db, "settings", "portalConfig"), cloudSettings, { merge: true });
 }
 
 function makeStudentDocId(cls, roll) {
@@ -1528,19 +986,12 @@ async function findStudentInCloud(cls, roll) {
     return null;
 }
 
-// ==================== 7. NOTICE BOARD LOGIC ====================
+// ==================== 6. NOTICE BOARD & PORTAL STATUS ====================
 function renderNoticeBoard() {
     const noticeBox = document.getElementById("publicNoticeBox");
     const isNoticeLive = cloudSettings.noticeLive === true;
     const title = cloudSettings.noticeTitle || "📢 जरूरी सूचना (NOTICE FOR PARENTS)";
     const content = cloudSettings.noticeContent || "";
-
-    const adminTitle = document.getElementById("adminNoticeTitle");
-    const adminContent = document.getElementById("adminNoticeContent");
-    if (adminTitle && adminContent && document.activeElement !== adminTitle && document.activeElement !== adminContent) {
-        adminTitle.value = title;
-        adminContent.value = content;
-    }
 
     if (isNoticeLive && content.trim() !== "") {
         document.getElementById("publicNoticeTitle").innerText = title;
@@ -1551,40 +1002,12 @@ function renderNoticeBoard() {
     }
 }
 
-window.saveNotice = async function(status) {
-    if (!verifyAdminAccessOrAlert()) return;
-    const title = document.getElementById("adminNoticeTitle").value.trim() || "📢 जरूरी सूचना (NOTICE)";
-    const content = document.getElementById("adminNoticeContent").value.trim();
-
-    if (status && !content) {
-        showPopup("error", "Empty Notice", "कृपया नोटिस का संदेश (Message) दर्ज करें!");
-        return;
-    }
-
-    setGlobalLoading(true, "Updating Notice Board...");
-    try {
-        await updateCloudSettings({
-            noticeTitle: title,
-            noticeContent: content,
-            noticeLive: status
-        });
-        setGlobalLoading(false);
-        if (status) {
-            showPopup("success", "Notice Published", "📢 स्कूल नोटिस सफलतापूर्वक सभी डिवाइस पर प्रकाशित कर दिया गया है!");
-        } else {
-            showPopup("info", "Notice Hidden", "🔒 स्कूल नोटिस होमपेज से हटा दिया गया है।");
-        }
-    } catch (e) {
-        setGlobalLoading(false);
-        showPopup("error", "Permission Denied", e.message || "केवल अधिकृत Admin ही नोटिस बदल सकते हैं।");
-    }
-};
-
-// ==================== 8. RESULT COMING SOON & ADMIT BUTTON VISIBILITY ====================
 function checkResultPublicStatus() {
     const isPublic = cloudSettings.publishResultPortal !== false;
     const searchSection = document.getElementById("searchSection");
     const comingSoonSection = document.getElementById("comingSoonSection");
+
+    if (document.getElementById("result").innerHTML !== "") return;
 
     if (isPublic) {
         searchSection.style.display = "block";
@@ -1595,165 +1018,25 @@ function checkResultPublicStatus() {
     }
 }
 
-window.togglePublishResult = async function(status) {
-    if (!verifyAdminAccessOrAlert()) return;
-    setGlobalLoading(true, "Updating Result Visibility...");
-    try {
-        await updateCloudSettings({ publishResultPortal: status });
-        setGlobalLoading(false);
-        if (status) {
-            showPopup("success", "Result Published", "📢 परीक्षा परिणाम अब सभी छात्रों व पैरेंट्स के लिए लाइव (Live) कर दिया गया है!");
-        } else {
-            showPopup("info", "Coming Soon Mode", "🔒 रिजल्ट को होल्ड पर रख दिया गया है। होमपेज पर अब 'Coming Soon' दिखेगा।");
-        }
-    } catch (e) {
-        setGlobalLoading(false);
-        showPopup("error", "Permission Denied", e.message || "सेटिंग अपडेट करने में त्रुटि हुई।");
-    }
-};
-
-function syncAdmitNavButtonVisibility() {
-    const navBtn = document.getElementById("admitPortalNavBtn");
-    if (!navBtn) return;
-    const isPublished = cloudSettings.publishAdmitCard !== false;
-    navBtn.style.display = isPublished ? "flex" : "none";
+function getExamSettings() {
+    return {
+        examName: cloudSettings.examName || "FIRST TERMINAL EXAMINATION",
+        session: cloudSettings.session || "2026-27"
+    };
 }
 
-window.togglePublishAdmit = async function(status) {
-    if (!verifyAdminAccessOrAlert()) return;
-    setGlobalLoading(true, "Updating Admit Card Button...");
-    try {
-        await updateCloudSettings({ publishAdmitCard: status });
-        syncAdmitNavButtonVisibility();
-        setGlobalLoading(false);
-        if (status) {
-            showPopup("success", "Button Shown", "📢 होमपेज पर Admit Card Portal का बटन चालू कर दिया गया है!");
-        } else {
-            showPopup("info", "Button Hidden", "🔒 होमपेज से Admit Card Portal का बटन छिपा दिया गया है!");
-        }
-    } catch (e) {
-        setGlobalLoading(false);
-        showPopup("error", "Permission Denied", e.message || "सेटिंग अपडेट करने में त्रुटि हुई।");
-    }
-};
-
-// ==================== 9. TEACHER MANAGEMENT ====================
-function renderTeacherDropdown() {
-    const teachers = cloudSettings.teachers || defaultTeachersList;
-    const select = document.getElementById("newTeacher");
-    if (!select) return;
-    const currentVal = select.value;
-    select.innerHTML = `<option value="">-- SELECT CLASS TEACHER --</option>`;
-    teachers.forEach(t => {
-        select.innerHTML += `<option value="${t}">${t}</option>`;
-    });
-    if (teachers.includes(currentVal)) {
-        select.value = currentVal;
-    }
-
-    const badgeBox = document.getElementById("activeTeachersBadges");
-    if (badgeBox) {
-        badgeBox.innerHTML = "";
-        teachers.forEach((t, index) => {
-            badgeBox.innerHTML += `
-                <span style="background:#e0f2fe; color:#0369a1; padding:4px 8px; border-radius:20px; font-size:12px; font-weight:600; display:inline-flex; align-items:center; gap:5px;">
-                    ${t}
-                    <b onclick="deleteTeacher(${index})" style="cursor:pointer; color:#dc2626; font-size:13px;" title="Delete Teacher">✕</b>
-                </span>
-            `;
-        });
-    }
+function updatePortalHeader() {
+    const settings = getExamSettings();
+    const bannerText = `${settings.examName} ${settings.session}`.trim();
+    document.getElementById("publicExamHeading").innerText = bannerText;
 }
 
-window.addNewTeacher = async function() {
-    if (!verifyAdminAccessOrAlert()) return;
-    const input = document.getElementById("addTeacherInput");
-    const name = input.value.trim().toUpperCase();
-    if (!name) {
-        showPopup("error", "Empty Name", "कृपया क्लास टीचर का नाम दर्ज करें!");
-        return;
-    }
-    const teachers = [...(cloudSettings.teachers || defaultTeachersList)];
-    if (teachers.includes(name)) {
-        showPopup("error", "Already Exists", "यह टीचर पहले से लिस्ट में मौजूद हैं!");
-        return;
-    }
-    teachers.push(name);
-    setGlobalLoading(true, "Adding Teacher...");
-    try {
-        await updateCloudSettings({ teachers });
-        setGlobalLoading(false);
-        input.value = "";
-        showPopup("success", "Teacher Added", `शिक्षक "${name}" को सफलतापूर्वक जोड़ दिया गया है!`);
-    } catch (e) {
-        setGlobalLoading(false);
-        showPopup("error", "Permission Denied", e.message || "टीचर जोड़ने में समस्या आई।");
-    }
-};
-
-window.deleteTeacher = function(index) {
-    if (!verifyAdminAccessOrAlert()) return;
-    const teachers = [...(cloudSettings.teachers || defaultTeachersList)];
-    if (teachers.length <= 1) {
-        showPopup("error", "Cannot Delete", "कम से कम एक क्लास टीचर का नाम होना जरूरी है!");
-        return;
-    }
-    const removed = teachers[index];
-    showPopup("info", "Delete Teacher?", `क्या आप वाकई "${removed}" को लिस्ट से हटाना चाहते हैं?`, async () => {
-        setGlobalLoading(true, "Removing Teacher...");
-        try {
-            teachers.splice(index, 1);
-            await updateCloudSettings({ teachers });
-            setGlobalLoading(false);
-            showPopup("success", "Deleted", `शिक्षक "${removed}" को हटा दिया गया है।`);
-        } catch (e) {
-            setGlobalLoading(false);
-            showPopup("error", "Permission Denied", e.message || "हटाने में त्रुटि हुई।");
-        }
-    }, true);
-};
-
-// ==================== 10. DASHBOARD STATS ====================
-function updateDashboardStats() {
-    const totalEl = document.getElementById("statTotalStudents");
-    const passRateEl = document.getElementById("statPassRate");
-
-    if (totalEl) totalEl.innerText = cloudStudentsCache.length;
-
-    if (passRateEl && cloudStudentsCache.length > 0) {
-        let passCount = 0;
-        let evaluatedCount = 0;
-        cloudStudentsCache.forEach(student => {
-            const marks = getStudentMarksForActiveTerminal(student);
-            if (Object.keys(marks).length === 0) return;
-            evaluatedCount++;
-
-            const isNursery = student.cls.includes("NURSERY") || student.cls === "LKG" || student.cls === "UKG";
-            const config = isNursery ? fullMarksConfig.nursery : fullMarksConfig.senior;
-            let hasAbsent = false;
-            for (let sub in config) {
-                const v = marks[sub];
-                if (v === "" || v === null || v === undefined || isNaN(v)) {
-                    hasAbsent = true;
-                    break;
-                }
-            }
-            if (!hasAbsent) passCount++;
-        });
-        const rate = evaluatedCount > 0 ? Math.round((passCount / evaluatedCount) * 100) : 100;
-        passRateEl.innerText = rate + "%";
-    }
-}
-
-// ==================== 11. POPUP UTILITY ====================
-let popupCallback = null;
-
-window.showPopup = function(type, title, message, onConfirm = null, showCancel = false) {
+// ==================== 7. POPUP UTILITY ====================
+window.showPopup = function(type, title, message) {
     const overlay = document.getElementById("customPopup");
     const badge = document.getElementById("popupBadge");
     const titleEl = document.getElementById("popupTitle");
     const msgEl = document.getElementById("popupMsg");
-    const cancelBtn = document.getElementById("popupCancelBtn");
 
     badge.className = "modal-icon-badge";
     if (type === "success") {
@@ -1769,230 +1052,14 @@ window.showPopup = function(type, title, message, onConfirm = null, showCancel =
 
     titleEl.innerText = title;
     msgEl.innerText = message;
-    cancelBtn.style.display = showCancel ? "block" : "none";
-
-    popupCallback = onConfirm;
     overlay.style.display = "flex";
 };
 
-window.closePopup = function(confirmed) {
+window.closePopup = function() {
     document.getElementById("customPopup").style.display = "none";
-    if (confirmed && popupCallback) {
-        popupCallback();
-    }
-    popupCallback = null;
 };
 
-// ==================== 12. EXAM & TERMINAL SWITCHING ====================
-function getExamSettings() {
-    return {
-        examName: cloudSettings.examName || "FIRST TERMINAL EXAMINATION",
-        session: cloudSettings.session || "2026-27"
-    };
-}
-
-function updatePortalHeader() {
-    const settings = getExamSettings();
-    const bannerText = `${settings.examName} ${settings.session}`.trim();
-    document.getElementById("publicExamHeading").innerText = bannerText;
-    const termBadge = document.getElementById("activeTerminalBadge");
-    if (termBadge) termBadge.innerText = bannerText;
-}
-
-window.checkCustomExam = function(val) {
-    const div = document.getElementById("customExamDiv");
-    div.style.display = (val === "CUSTOM") ? "block" : "none";
-};
-
-window.onTerminalDropdownChange = function(val) {
-    checkCustomExam(val);
-    let newExamName = val;
-    if (val === "CUSTOM") {
-        newExamName = document.getElementById("settingExamCustom").value.trim().toUpperCase() || "EXAMINATION";
-    }
-    cloudSettings.examName = newExamName;
-    updatePortalHeader();
-    handleClassOrRollChange();
-};
-
-window.onCustomExamInput = function() {
-    const val = document.getElementById("settingExamSelect").value;
-    if (val === "CUSTOM") {
-        cloudSettings.examName = document.getElementById("settingExamCustom").value.trim().toUpperCase() || "EXAMINATION";
-        updatePortalHeader();
-        handleClassOrRollChange();
-    }
-};
-
-function syncExamSettingsToForm() {
-    const settings = getExamSettings();
-    const select = document.getElementById("settingExamSelect");
-    if (!select) return;
-    const options = Array.from(select.options).map(o => o.value);
-
-    if (options.includes(settings.examName)) {
-        select.value = settings.examName;
-        document.getElementById("customExamDiv").style.display = "none";
-    } else {
-        select.value = "CUSTOM";
-        document.getElementById("customExamDiv").style.display = "block";
-        document.getElementById("settingExamCustom").value = settings.examName;
-    }
-
-    document.getElementById("settingSession").value = settings.session;
-}
-
-window.saveExamSettings = async function() {
-    if (!verifyAdminAccessOrAlert()) return;
-    const selectVal = document.getElementById("settingExamSelect").value;
-    let examName = selectVal;
-    if (selectVal === "CUSTOM") {
-        examName = document.getElementById("settingExamCustom").value.trim().toUpperCase() || "EXAMINATION";
-    }
-    const session = document.getElementById("settingSession").value.trim().toUpperCase() || "2026-27";
-
-    setGlobalLoading(true, "Saving Exam Settings...");
-    try {
-        await updateCloudSettings({ examName, session });
-        handleClassOrRollChange();
-        setGlobalLoading(false);
-        showPopup("success", "Terminal Saved!", `${examName} (${session}) सक्रिय हो गया है। अब आप इस टर्मिनल के लिए नए मार्क्स भर सकते हैं—छात्र का नाम और पिता का नाम अपने-आप भर जाएगा, लेकिन पुराने मार्क्स नहीं आएंगे!`);
-    } catch (e) {
-        setGlobalLoading(false);
-        showPopup("error", "Permission Denied", e.message || "सेटिंग सेव नहीं हो सकी।");
-    }
-};
-
-window.exportCodeData = function() {
-    if (!verifyAdminAccessOrAlert()) return;
-    const data = JSON.stringify(cloudStudentsCache, null, 2);
-    navigator.clipboard.writeText(data).then(() => {
-        showPopup("success", "Copied!", "Cloud student data JSON copied to clipboard.");
-    }).catch(() => {
-        prompt("Copy student JSON data:", data);
-    });
-};
-
-// ==================== 13. SMART AUTO-FILL & SUBJECT INPUTS ====================
-function clearMarkFieldsOnly() {
-    const allMarkIds = [
-        "n_eng", "n_hin", "n_mat", "n_urd", "n_spk", "n_arb", "n_drw", "n_dct",
-        "s_eng", "s_hin", "s_mat", "s_urd", "s_sci", "s_sst", "s_cmp", "s_gk", "s_spk", "s_arb", "s_drw", "s_dct"
-    ];
-    allMarkIds.forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.value = "";
-    });
-    document.getElementById("newDaysPresent").value = "";
-    document.getElementById("newTotalDays").value = "";
-}
-
-function populateMarksToFields(cls, marks, attendance) {
-    clearMarkFieldsOnly();
-    if (attendance) {
-        document.getElementById("newDaysPresent").value = attendance.present || "";
-        document.getElementById("newTotalDays").value = attendance.total || "";
-    }
-    if (!marks || Object.keys(marks).length === 0) return;
-
-    const isNurseryType = cls.includes("NURSERY") || cls === "LKG" || cls === "UKG";
-    if (isNurseryType) {
-        document.getElementById("n_eng").value = marks.English !== undefined ? marks.English : "";
-        document.getElementById("n_hin").value = marks.Hindi !== undefined ? marks.Hindi : "";
-        document.getElementById("n_mat").value = marks.Mathematics !== undefined ? marks.Mathematics : "";
-        document.getElementById("n_urd").value = marks.Urdu !== undefined ? marks.Urdu : "";
-        document.getElementById("n_spk").value = marks.Speaking !== undefined ? marks.Speaking : "";
-        document.getElementById("n_arb").value = marks.Arabic !== undefined ? marks.Arabic : "";
-        document.getElementById("n_drw").value = marks.Drawing !== undefined ? marks.Drawing : "";
-        document.getElementById("n_dct").value = marks.Dictation !== undefined ? marks.Dictation : "";
-    } else {
-        document.getElementById("s_eng").value = marks.English !== undefined ? marks.English : "";
-        document.getElementById("s_hin").value = marks.Hindi !== undefined ? marks.Hindi : "";
-        document.getElementById("s_mat").value = marks.Mathematics !== undefined ? marks.Mathematics : "";
-        document.getElementById("s_urd").value = marks.Urdu !== undefined ? marks.Urdu : "";
-        document.getElementById("s_sci").value = marks.Science !== undefined ? marks.Science : "";
-        document.getElementById("s_sst").value = marks.SST !== undefined ? marks.SST : "";
-        document.getElementById("s_cmp").value = marks.Computer !== undefined ? marks.Computer : "";
-        document.getElementById("s_gk").value = marks.GK !== undefined ? marks.GK : "";
-        document.getElementById("s_spk").value = marks.Speaking !== undefined ? marks.Speaking : "";
-        document.getElementById("s_arb").value = marks.Arabic !== undefined ? marks.Arabic : "";
-        document.getElementById("s_drw").value = marks.Drawing !== undefined ? marks.Drawing : "";
-        document.getElementById("s_dct").value = marks.Dictation !== undefined ? marks.Dictation : "";
-    }
-}
-
-window.toggleSubjectInputs = function() {
-    const cls = document.getElementById("newClass").value;
-    const nurseryDiv = document.getElementById("nurserySubjects");
-    const seniorDiv = document.getElementById("seniorSubjects");
-
-    if (cls.includes("NURSERY") || cls === "LKG" || cls === "UKG") {
-        nurseryDiv.style.display = "block";
-        seniorDiv.style.display = "none";
-    } else if (cls.includes("CLASS")) {
-        nurseryDiv.style.display = "none";
-        seniorDiv.style.display = "block";
-    } else {
-        nurseryDiv.style.display = "none";
-        seniorDiv.style.display = "none";
-    }
-};
-
-window.handleClassOrRollChange = function() {
-    toggleSubjectInputs();
-
-    const cls = document.getElementById("newClass").value;
-    const roll = document.getElementById("newRoll").value.trim();
-    const banner = document.getElementById("autoFillStatusBanner");
-
-    if (!cls || !roll) {
-        if (banner) banner.style.display = "none";
-        return;
-    }
-
-    const existingStudent = cloudStudentsCache.find(
-        s => String(s.roll).trim() === roll && String(s.cls).trim().toUpperCase() === cls.trim().toUpperCase()
-    );
-
-    if (existingStudent) {
-        document.getElementById("editDocId").value = existingStudent.docId;
-        document.getElementById("newName").value = existingStudent.name || "";
-        document.getElementById("newFather").value = existingStudent.father || "";
-        if (existingStudent.teacher) {
-            document.getElementById("newTeacher").value = existingStudent.teacher;
-        }
-
-        const currentTermMarks = getStudentMarksForActiveTerminal(existingStudent);
-        const currentTermAtt = getStudentAttendanceForActiveTerminal(existingStudent);
-        const hasCurrentTermMarks = Object.keys(currentTermMarks).length > 0;
-
-        if (hasCurrentTermMarks) {
-            populateMarksToFields(cls, currentTermMarks, currentTermAtt);
-        } else {
-            clearMarkFieldsOnly();
-        }
-
-        const examInfo = getExamSettings();
-        if (banner) {
-            banner.style.display = "block";
-            banner.innerHTML = hasCurrentTermMarks
-                ? `✅ छात्र मिल गया: <b>${existingStudent.name}</b> (पिता: ${existingStudent.father}) — <b>${examInfo.examName}</b> के पहले से सेव मार्क्स लोड किए गए हैं।`
-                : `✨ ऑटो-फिल: <b>${existingStudent.name}</b> (पिता: ${existingStudent.father}) का नाम भर गया है और पुराने मार्क्स हटा दिए गए हैं। अब सीधे <b>${examInfo.examName}</b> के नए मार्क्स भरें!`;
-        }
-        document.getElementById("saveBtn").innerText = `💾 Save ${examInfo.examName} Marks`;
-    } else {
-        if (document.getElementById("editDocId").value !== "") {
-            document.getElementById("editDocId").value = "";
-            document.getElementById("newName").value = "";
-            document.getElementById("newFather").value = "";
-            clearMarkFieldsOnly();
-        }
-        if (banner) banner.style.display = "none";
-        document.getElementById("saveBtn").innerText = "💾 Save & Upload Result to Cloud";
-    }
-};
-
-// ==================== 14. RESULT CALCULATION & MARKSHEET ====================
+// ==================== 8. RESULT CALCULATION & MARKSHEET ====================
 function calculateGradeAndDivision(percent, isAbsent) {
     if (isAbsent) return { grade: "F", division: "FAIL" };
     const p = Number(percent);
@@ -2184,8 +1251,6 @@ window.checkResult = async function() {
         });
         
         document.getElementById("searchSection").style.display = "none";
-        document.getElementById("loginTriggerBtn").style.display = "none";
-        document.getElementById("admitPortalNavBtn").style.display = "none";
         document.getElementById("mainFooter").style.display = "none";
         document.getElementById("publicToppersContainer").style.display = "none";
         document.getElementById("publicNoticeBox").style.display = "none";
@@ -2200,11 +1265,9 @@ window.checkResult = async function() {
 window.resetResultSearchView = function() {
     document.getElementById("result").innerHTML = "";
     checkResultPublicStatus();
-    document.getElementById("loginTriggerBtn").style.display = "block";
     document.getElementById("mainFooter").style.display = "block";
     renderNoticeBoard();
     renderPublicToppers();
-    syncAdmitNavButtonVisibility();
 };
 
 window.downloadPDFMarksheet = function(studentName, rollNo) {
@@ -2220,294 +1283,15 @@ window.downloadPDFMarksheet = function(studentName, rollNo) {
     html2pdf().set(opt).from(element).save();
 };
 
-// ==================== 15. SAVE / EDIT / DELETE STUDENT (ADMIN) ====================
-window.saveStudentResult = async function() {
-    if (!verifyAdminAccessOrAlert()) return;
-
-    const editDocId = document.getElementById("editDocId").value;
-    const name = document.getElementById("newName").value.trim().toUpperCase();
-    const father = document.getElementById("newFather").value.trim().toUpperCase();
-    const cls = document.getElementById("newClass").value;
-    const roll = document.getElementById("newRoll").value.trim();
-    const teacher = document.getElementById("newTeacher").value;
-    const presentDays = document.getElementById("newDaysPresent").value.trim();
-    const totalDays = document.getElementById("newTotalDays").value.trim();
-
-    if (!name || !roll || !father || !cls || !teacher) {
-        showPopup("error", "Missing Details", "कृपया सभी जरूरी जानकारी, क्लास और क्लास टीचर का नाम चुनें!");
-        return;
-    }
-
-    const marks = {};
-    const isNurseryType = cls.includes("NURSERY") || cls === "LKG" || cls === "UKG";
-    const config = isNurseryType ? fullMarksConfig.nursery : fullMarksConfig.senior;
-    const prefix = isNurseryType ? "n_" : "s_";
-
-    const idMap = {
-        English: prefix + "eng",
-        Hindi: prefix + "hin",
-        Mathematics: prefix + "mat",
-        Urdu: prefix + "urd",
-        Speaking: prefix + "spk",
-        Arabic: prefix + "arb",
-        Drawing: prefix + "drw",
-        Dictation: prefix + "dct"
-    };
-
-    if (!isNurseryType) {
-        idMap.Science = "s_sci";
-        idMap.SST = "s_sst";
-        idMap.Computer = "s_cmp";
-        idMap.GK = "s_gk";
-    }
-
-    for (let sub in config) {
-        const inputEl = document.getElementById(idMap[sub]);
-        const val = inputEl ? inputEl.value.trim() : "";
-        const maxAllowed = config[sub];
-
-        if (val !== "") {
-            const num = Number(val);
-            if (num < 0) {
-                showPopup("error", "Invalid Marks", `${sub} में मार्क्स 0 से कम नहीं हो सकते!`);
-                inputEl.focus();
-                return;
-            }
-            if (num > maxAllowed) {
-                showPopup("error", "Marks Limit Exceeded", `❌ गलत मार्क्स! ${sub} में अधिकतम मार्क्स ${maxAllowed} हैं। आपने ${num} भरा है जो स्वीकार्य नहीं है!`);
-                inputEl.focus();
-                return;
-            }
-            marks[sub] = num;
-        } else {
-            marks[sub] = "";
-        }
-    }
-
-    const saveBtn = document.getElementById("saveBtn");
-    saveBtn.disabled = true;
-    const examInfo = getExamSettings();
-    setGlobalLoading(true, `${examInfo.examName} का रिजल्ट सेव हो रहा है...`);
-
-    try {
-        const targetDocId = makeStudentDocId(cls, roll);
-        const existingSnap = await getDoc(doc(db, "students", targetDocId));
-        const existingData = existingSnap.exists() ? existingSnap.data() : {};
-
-        const termKey = getActiveTerminalKey();
-        const existingTerminalResults = existingData.terminalResults || {};
-
-        if (!existingData.terminalResults && existingData.marks && Object.keys(existingData.marks).length > 0) {
-            existingTerminalResults["FIRST_TERMINAL_EXAMINATION_2026_27"] = {
-                examName: "FIRST TERMINAL EXAMINATION",
-                session: "2026-27",
-                marks: existingData.marks,
-                attendance: existingData.attendance || {}
-            };
-        }
-
-        existingTerminalResults[termKey] = {
-            examName: examInfo.examName,
-            session: examInfo.session,
-            marks: marks,
-            attendance: {
-                present: presentDays,
-                total: totalDays
-            },
-            savedAt: new Date().toISOString()
-        };
-
-        const updatedRecord = {
-            ...existingData,
-            roll,
-            name,
-            father,
-            cls,
-            teacher,
-            marks,
-            attendance: {
-                present: presentDays,
-                total: totalDays
-            },
-            terminalResults: existingTerminalResults,
-            updatedAt: new Date().toISOString()
-        };
-
-        if (editDocId && editDocId !== targetDocId) {
-            await deleteDoc(doc(db, "students", editDocId));
-        }
-
-        await setDoc(doc(db, "students", targetDocId), updatedRecord);
-        setGlobalLoading(false);
-        showPopup("success", "Saved to Cloud!", `${name} (${cls}, Roll: ${roll}) का ${examInfo.examName} का रिजल्ट सेव हो गया है!`);
-        resetForm();
-    } catch (error) {
-        setGlobalLoading(false);
-        console.error("Save error:", error);
-        showPopup("error", "Permission Denied", error.message || "डेटा सेव करने में त्रुटि हुई।");
-    } finally {
-        saveBtn.disabled = false;
-    }
-};
-
-function loadDashboardTable(filterList = null) {
-    const students = filterList || cloudStudentsCache;
-    const tbody = document.getElementById("dashboardTableBody");
-    if (!tbody) return;
-    tbody.innerHTML = "";
-
-    students.forEach((student) => {
-        tbody.innerHTML += `
-            <tr>
-                <td>${student.roll}</td>
-                <td style="text-align:left; padding-left:10px;">
-                    <b>${student.name}</b><br>
-                    <span style="font-size:11px; color:#64748b;">S/O: ${student.father}</span>
-                </td>
-                <td>${student.cls}</td>
-                <td>
-                    <button type="button" onclick="editStudent('${student.docId}')" style="background:#ff9800; padding:6px 10px; margin:0 2px; font-size:12px; width:auto;">Edit</button>
-                    <button type="button" onclick="deleteStudent('${student.docId}')" style="background:#dc2626; padding:6px 10px; margin:0 2px; font-size:12px; width:auto;">Delete</button>
-                </td>
-            </tr>
-        `;
-    });
-}
-
-window.filterDashboardTable = function() {
-    const queryStr = document.getElementById("dashboardSearch").value.trim().toUpperCase();
-    if (!queryStr) {
-        loadDashboardTable();
-        return;
-    }
-    const filtered = cloudStudentsCache.filter(s => 
-        s.name.includes(queryStr) || 
-        (s.father && s.father.includes(queryStr)) ||
-        String(s.roll).includes(queryStr) || 
-        s.cls.includes(queryStr)
-    );
-    loadDashboardTable(filtered);
-};
-
-window.renderClassWiseToppers = function() {
-    const targetClass = document.getElementById("analysisClassSelect").value;
-    const container = document.getElementById("classTopperDisplay");
-
-    if (!targetClass) {
-        container.style.display = "none";
-        return;
-    }
-
-    const classStudents = cloudStudentsCache.filter(s => s.cls === targetClass);
-
-    if (classStudents.length === 0) {
-        container.innerHTML = `<div style="padding:10px; color:#dc2626; background:#fee2e2; border-radius:6px; font-size:13px;">${targetClass} में अभी तक कोई रिजल्ट अपलोड नहीं किया गया है!</div>`;
-        container.style.display = "block";
-        return;
-    }
-
-    const isNurseryType = targetClass.includes("NURSERY") || targetClass === "LKG" || targetClass === "UKG";
-    const config = isNurseryType ? fullMarksConfig.nursery : fullMarksConfig.senior;
-
-    const evaluated = classStudents.map(student => {
-        const marks = getStudentMarksForActiveTerminal(student);
-        let totalObtained = 0;
-        let totalFull = 0;
-        let hasAbsent = false;
-
-        for (let sub in config) {
-            totalFull += config[sub];
-            const val = marks[sub];
-            if (val === "" || val === null || val === undefined || isNaN(val)) {
-                hasAbsent = true;
-            } else {
-                totalObtained += Number(val);
-            }
-        }
-        const percent = Number(((totalObtained / totalFull) * 100).toFixed(2));
-        return { ...student, totalObtained, totalFull, percent, hasAbsent };
-    });
-
-    evaluated.sort((a, b) => {
-        if (a.hasAbsent && !b.hasAbsent) return 1;
-        if (!a.hasAbsent && b.hasAbsent) return -1;
-        return b.percent - a.percent;
-    });
-
-    const examInfo = getExamSettings();
-    let tableRows = "";
-    evaluated.forEach((s, idx) => {
-        const rankBadge = !s.hasAbsent ? (idx === 0 ? "🥇 1st" : (idx === 1 ? "🥈 2nd" : (idx === 2 ? "🥉 3rd" : `#${idx + 1}`))) : "❌ FAIL (ABSENT)";
-        tableRows += `
-            <tr style="background:${idx === 0 && !s.hasAbsent ? '#fef3c7' : 'transparent'};">
-                <td><b>${rankBadge}</b></td>
-                <td>${s.roll}</td>
-                <td><b>${s.name}</b></td>
-                <td>${s.father}</td>
-                <td>${s.totalObtained} / ${s.totalFull}</td>
-                <td><b>${s.percent}%</b></td>
-            </tr>
-        `;
-    });
-
-    const sheetHTML = `
-        <div id="classMeritSheetCard" style="background:#fff; padding:15px; border-radius:8px; border:1px solid #cbd5e1;">
-            <div style="text-align:center; border-bottom:1.5px solid #003399; padding-bottom:8px;">
-                <h4 style="margin:0; color:#003399; font-size:16px;">SMART PUBLIC SCHOOL ANDHARKOTHA</h4>
-                <p style="margin:2px 0; font-size:13px; font-weight:bold; color:#ff9800;">CLASS MERIT & TOPPER SHEET: ${targetClass}</p>
-                <p style="margin:0; font-size:11px; color:#555;">${examInfo.examName} (${examInfo.session})</p>
-            </div>
-            <table style="margin-top:10px;">
-                <tr>
-                    <th>Rank</th>
-                    <th>Roll</th>
-                    <th>Student Name</th>
-                    <th>Father Name</th>
-                    <th>Marks</th>
-                    <th>Percent</th>
-                </tr>
-                ${tableRows}
-            </table>
-        </div>
-        <button type="button" onclick="downloadClassSheetPDF('${targetClass}')" style="background:#16a34a; margin-top:12px; font-size:14px; padding:10px;">📥 Download ${targetClass} Merit Sheet (PDF)</button>
-    `;
-
-    container.innerHTML = sheetHTML;
-    container.style.display = "block";
-};
-
-window.downloadClassSheetPDF = function(className) {
-    const element = document.getElementById('classMeritSheetCard');
-    const opt = {
-        margin:       [10, 10, 10, 10],
-        filename:     `${className.replace(/\s+/g, '_')}_Merit_Sheet.pdf`,
-        image:        { type: 'jpeg', quality: 0.98 },
-        html2canvas:  { scale: 2, useCORS: true, logging: false },
-        jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
-    };
-    html2pdf().set(opt).from(element).save();
-};
-
-window.togglePublishToppers = async function(status) {
-    if (!verifyAdminAccessOrAlert()) return;
-    setGlobalLoading(true, "Updating Topper Visibility...");
-    try {
-        await updateCloudSettings({ publishToppers: status });
-        setGlobalLoading(false);
-        if (status) {
-            showPopup("success", "Toppers Published", "📢 टॉपर लिस्ट अब होमपेज पर पैरेंट्स के लिए लाइव (Publish) कर दी गई है!");
-        } else {
-            showPopup("info", "Toppers Hidden", "🔒 टॉपर लिस्ट होमपेज से छुपा दी गई है!");
-        }
-    } catch (e) {
-        setGlobalLoading(false);
-        showPopup("error", "Permission Denied", e.message || "अपडेट विफल रहा।");
-    }
-};
-
+// ==================== 9. PUBLIC TOP 3 SCHOOL TOPPERS HALL OF FAME ====================
 function renderPublicToppers() {
     const container = document.getElementById("publicToppersContainer");
     if (!container) return;
+
+    if (document.getElementById("result").innerHTML !== "") {
+        container.style.display = "none";
+        return;
+    }
 
     if (cloudSettings.publishToppers !== true || cloudStudentsCache.length === 0) {
         container.style.display = "none";
@@ -2603,334 +1387,12 @@ function renderPublicToppers() {
     container.style.display = "block";
 }
 
-window.showTeacherToppers = function() {
-    if (!verifyAdminAccessOrAlert()) return;
-    const container = document.getElementById("teacherToppersResult");
-    if (cloudStudentsCache.length === 0) {
-        container.innerHTML = "<p style='color:red;'>कोई डेटा उपलब्ध नहीं है!</p>";
-        return;
-    }
-
-    const evaluatedStudents = cloudStudentsCache.map(student => {
-        const marks = getStudentMarksForActiveTerminal(student);
-        if (Object.keys(marks).length === 0) return { ...student, hasAbsent: true, percent: 0 };
-
-        const isNurseryType = student.cls.includes("NURSERY") || student.cls === "LKG" || student.cls === "UKG";
-        const config = isNurseryType ? fullMarksConfig.nursery : fullMarksConfig.senior;
-
-        let totalObtained = 0;
-        let totalFull = 0;
-        let hasAbsent = false;
-
-        for (let sub in config) {
-            totalFull += config[sub];
-            const val = marks[sub];
-            if (val === "" || val === null || val === undefined || isNaN(val)) {
-                hasAbsent = true;
-            } else {
-                totalObtained += Number(val);
-            }
-        }
-        const percent = Number(((totalObtained / totalFull) * 100).toFixed(2));
-        return { ...student, totalObtained, totalFull, percent, hasAbsent };
-    });
-
-    evaluatedStudents.sort((a, b) => {
-        if (a.hasAbsent && !b.hasAbsent) return 1;
-        if (!a.hasAbsent && b.hasAbsent) return -1;
-        return b.percent - a.percent;
-    });
-
-    const examInfo = getExamSettings();
-    let html = `<div style="background:#e2e8f0; padding:15px; border-radius:10px; border:1px solid #cbd5e1;">
-                    <h4 style="margin-top:0; color:#1e293b; text-align:center;">📊 Teacher Analysis (${examInfo.examName}): Overall School Rankings</h4>`;
-
-    evaluatedStudents.forEach((s, idx) => {
-        const badge = !s.hasAbsent ? `Rank #${idx + 1}` : "FAIL (ABSENT)";
-        html += `<div style="background:white; padding:8px 12px; margin-top:6px; border-radius:6px; font-size:13px;">
-                    <b>${badge}</b> - ${s.name} (${s.cls}, Roll: ${s.roll}) - <b>${s.percent}%</b>
-                 </div>`;
-    });
-    html += `</div>`;
-    container.innerHTML = html;
-};
-
-window.editStudent = function(docId) {
-    if (!verifyAdminAccessOrAlert()) return;
-    const s = cloudStudentsCache.find(item => item.docId === docId);
-    if (!s) return;
-
-    document.getElementById("editDocId").value = docId;
-    document.getElementById("newClass").value = s.cls;
-    document.getElementById("newRoll").value = s.roll;
-    document.getElementById("newName").value = s.name;
-    document.getElementById("newFather").value = s.father;
-    document.getElementById("newTeacher").value = s.teacher || "";
-
-    toggleSubjectInputs();
-
-    const activeMarks = getStudentMarksForActiveTerminal(s);
-    const activeAtt = getStudentAttendanceForActiveTerminal(s);
-    populateMarksToFields(s.cls, activeMarks, activeAtt);
-
-    const banner = document.getElementById("autoFillStatusBanner");
-    if (banner) {
-        banner.style.display = "block";
-        banner.innerHTML = `✏️ एडिट मोड: आप <b>${s.name}</b> का नाम, पिता का नाम, या इस टर्मिनल के मार्क्स बदल सकते हैं।`;
-    }
-
-    document.getElementById("formHeading").innerText = "Edit Student Details & Marks";
-    document.getElementById("saveBtn").innerText = "💾 Update Student Record";
-    document.getElementById("cancelBtn").style.display = "block";
-    document.getElementById("formHeading").scrollIntoView({ behavior: 'smooth' });
-};
-
-window.resetForm = function() {
-    document.getElementById("editDocId").value = "";
-    document.getElementById("newName").value = "";
-    document.getElementById("newFather").value = "";
-    document.getElementById("newRoll").value = "";
-    document.getElementById("newClass").value = "";
-    document.getElementById("newTeacher").value = "";
-    clearMarkFieldsOnly();
-    const banner = document.getElementById("autoFillStatusBanner");
-    if (banner) banner.style.display = "none";
-    document.getElementById("nurserySubjects").style.display = "none";
-    document.getElementById("seniorSubjects").style.display = "none";
-    document.getElementById("formHeading").innerText = "Add / Edit Student Result";
-    document.getElementById("saveBtn").innerText = "💾 Save & Upload Result to Cloud";
-    document.getElementById("cancelBtn").style.display = "none";
-};
-
-window.deleteStudent = function(docId) {
-    if (!verifyAdminAccessOrAlert()) return;
-    showPopup("info", "Delete Record?", "क्या आप वाकई इस छात्र का रिकॉर्ड क्लाउड से हमेशा के लिए हटाना चाहते हैं?", async () => {
-        setGlobalLoading(true, "Deleting Record...");
-        try {
-            await deleteDoc(doc(db, "students", docId));
-            setGlobalLoading(false);
-            showPopup("success", "Deleted", "छात्र का रिकॉर्ड क्लाउड से हटा दिया गया है।");
-        } catch (e) {
-            setGlobalLoading(false);
-            showPopup("error", "Permission Denied", e.message || "डेटा हटाने में समस्या आई।");
-        }
-    }, true);
-};
-
-// ==================== 16. STRICT ADMIN SECURITY, MINIMIZE & GOOGLE AUTH ====================
-function verifyAdminAccessOrAlert() {
-    const user = auth.currentUser;
-    const email = (user?.email || "").toLowerCase();
-    if (!isAdminAuthenticated || !user || !user.emailVerified || email !== STRICT_ADMIN_EMAIL) {
-        isAdminAuthenticated = false;
-        currentAdminEmail = "";
-        showPopup("error", "Unauthorized Action", "🔒 सुरक्षा चेतावनी: केवल अधिकृत Admin (bananacricks.pvt.ltd@gmail.com) ही यह कार्य कर सकते हैं।");
-        return false;
-    }
-    resetAdminActivityTimer();
-    return true;
-}
-
-function updateLoginTriggerButton() {
-    const btn = document.getElementById("loginTriggerBtn");
-    if (!btn) return;
-    if (isAdminAuthenticated && currentAdminEmail === STRICT_ADMIN_EMAIL) {
-        btn.innerText = "👨‍🏫 Open Result Admin Panel (Active Session)";
-        btn.style.background = "#059669";
-    } else {
-        btn.innerText = "🔒 Teacher / Admin Result Panel";
-        btn.style.background = "#0d47a1";
-    }
-}
-
-window.minimizeAdminPanel = function() {
-    document.getElementById("teacherDashboard").style.display = "none";
-    document.getElementById("studentPortal").style.display = "block";
-    updateLoginTriggerButton();
-    syncAdmitNavButtonVisibility();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-};
-
-window.openLogin = function() {
-    if (isAdminAuthenticated && currentAdminEmail === STRICT_ADMIN_EMAIL) {
-        showAdminDashboard(currentAdminEmail);
-        return;
-    }
-    document.getElementById("loginBox").style.display = "block";
-};
-
-window.closeLogin = function() {
-    document.getElementById("loginBox").style.display = "none";
-};
-
-function showAdminDashboard(userEmail = "") {
-    document.getElementById("loginBox").style.display = "none";
-    document.getElementById("studentPortal").style.display = "none";
-    document.getElementById("teacherDashboard").style.display = "block";
-    if (userEmail) {
-        document.getElementById("loggedInAdminEmail").innerText = `✅ Verified Admin: ${userEmail}`;
-    }
-    updateLoginTriggerButton();
-    syncExamSettingsToForm();
-    renderTeacherDropdown();
-    loadDashboardTable();
-    updateDashboardStats();
-    startAdminSessionMonitor();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-function getFriendlyAuthError(error) {
-    const code = error?.code || "";
-    switch (code) {
-        case "auth/unauthorized-domain":
-            return `यह डोमेन (${window.location.hostname}) Firebase Console > Authentication > Settings > Authorized Domains में नहीं जोड़ा गया है। कृपया इसे जोड़ें।`;
-        case "auth/network-request-failed":
-            return "इंटरनेट कनेक्शन बाधित है। कृपया नेटवर्क जांचकर दोबारा प्रयास करें।";
-        case "auth/operation-not-allowed":
-            return "Firebase Console में Google Sign-In चालू (Enable) नहीं है।";
-        case "auth/user-disabled":
-            return "यह Google खाता अक्षम (Disabled) कर दिया गया है।";
-        case "auth/invalid-credential":
-            return "लॉगिन प्रमाण-पत्र अमान्य या समाप्त हो गया है। कृपया दोबारा लॉगिन करें।";
-        default:
-            return error?.message || "Google लॉगिन के दौरान एक त्रुटि हुई।";
-    }
-}
-
-async function processAuthenticatedUser(user, openDashboard = true) {
-    const email = (user?.email || "").toLowerCase();
-
-    if (!user || !user.emailVerified || email !== STRICT_ADMIN_EMAIL) {
-        await signOut(auth);
-        isAdminAuthenticated = false;
-        currentAdminEmail = "";
-        stopAdminSessionMonitor();
-        updateLoginTriggerButton();
-        showPopup("error", "Access Denied", `ईमेल (${email || "Unknown"}) को Admin अनुमति प्राप्त नहीं है! केवल अधिकृत Admin Gmail (${STRICT_ADMIN_EMAIL}) से ही लॉगिन किया जा सकता है।`);
-        return false;
-    }
-
-    isAdminAuthenticated = true;
-    currentAdminEmail = email;
-    updateLoginTriggerButton();
-    if (openDashboard) {
-        showAdminDashboard(email);
-    }
-    return true;
-}
-
-window.teacherGoogleLogin = async function() {
-    const loginBtn = document.getElementById("googleLoginBtn");
-    const loginBtnText = document.getElementById("googleLoginBtnText");
-    loginBtn.disabled = true;
-    if (loginBtnText) loginBtnText.innerText = "Connecting to Google...";
-
-    try {
-        const result = await signInWithPopup(auth, googleProvider);
-        if (result && result.user) {
-            const allowed = await processAuthenticatedUser(result.user, true);
-            if (allowed) {
-                showPopup("success", "Welcome Admin!", `सुरक्षित Google लॉगिन सफल रहा (${result.user.email})`);
-            }
-        }
-    } catch (error) {
-        const code = error?.code || "";
-        if (code === "auth/popup-blocked" || code === "auth/operation-not-supported-in-this-environment") {
-            if (loginBtnText) loginBtnText.innerText = "Redirecting to Google...";
-            sessionStorage.setItem("sps_admin_redirect_pending", "true");
-            try {
-                await signInWithRedirect(auth, googleProvider);
-                return;
-            } catch (redirErr) {
-                sessionStorage.removeItem("sps_admin_redirect_pending");
-                showPopup("error", "Redirect Failed", getFriendlyAuthError(redirErr));
-            }
-        } else if (code !== "auth/popup-closed-by-user" && code !== "auth/cancelled-popup-request") {
-            showPopup("error", "Login Failed", getFriendlyAuthError(error));
-        }
-    } finally {
-        loginBtn.disabled = false;
-        if (loginBtnText) loginBtnText.innerText = "Sign in with Google";
-    }
-};
-
-async function handleGoogleRedirectResult() {
-    const wasPending = sessionStorage.getItem("sps_admin_redirect_pending") === "true";
-    if (wasPending) {
-        setGlobalLoading(true, "Google लॉगिन सत्यापित हो रहा है...");
-    }
-
-    try {
-        const result = await getRedirectResult(auth);
-        sessionStorage.removeItem("sps_admin_redirect_pending");
-        setGlobalLoading(false);
-
-        if (result && result.user) {
-            const allowed = await processAuthenticatedUser(result.user, true);
-            if (allowed) {
-                showPopup("success", "Welcome Admin!", `सुरक्षित Google लॉगिन सफल रहा (${result.user.email})`);
-            }
-        }
-    } catch (error) {
-        sessionStorage.removeItem("sps_admin_redirect_pending");
-        setGlobalLoading(false);
-        console.error("Google Redirect Result Error:", error);
-        if (wasPending || error?.code) {
-            showPopup("error", "Authentication Failed", getFriendlyAuthError(error));
-        }
-    }
-}
-
-window.logoutTeacher = async function() {
-    setGlobalLoading(true, "Logging out...");
-    try {
-        await signOut(auth);
-        isAdminAuthenticated = false;
-        currentAdminEmail = "";
-        localStorage.removeItem("sps_admin_last_active");
-        sessionStorage.removeItem("sps_admin_redirect_pending");
-        stopAdminSessionMonitor();
-        setGlobalLoading(false);
-        document.getElementById("teacherDashboard").style.display = "none";
-        document.getElementById("studentPortal").style.display = "block";
-        updateLoginTriggerButton();
-        syncAdmitNavButtonVisibility();
-        resetForm();
-        showPopup("info", "Logged Out", "आप सुरक्षित रूप से लॉगआउट हो चुके हैं।");
-    } catch (e) {
-        setGlobalLoading(false);
-        console.error(e);
-    }
-};
-
-onAuthStateChanged(auth, async (user) => {
-    if (user && user.email) {
-        const lastActive = Number(localStorage.getItem("sps_admin_last_active") || "0");
-        if (lastActive > 0 && (Date.now() - lastActive) > INACTIVITY_TIMEOUT_MS) {
-            await signOut(auth);
-            isAdminAuthenticated = false;
-            currentAdminEmail = "";
-            localStorage.removeItem("sps_admin_last_active");
-            updateLoginTriggerButton();
-            return;
-        }
-
-        const wasRedirecting = sessionStorage.getItem("sps_admin_redirect_pending") === "true";
-        await processAuthenticatedUser(user, wasRedirecting);
-    } else {
-        isAdminAuthenticated = false;
-        currentAdminEmail = "";
-        stopAdminSessionMonitor();
-        updateLoginTriggerButton();
-    }
-});
-
-window.addEventListener("DOMContentLoaded", async () => {
+// Start Cloud Synchronization on Load
+window.addEventListener("DOMContentLoaded", () => {
     initCloudSync();
-    await handleGoogleRedirectResult();
 });
 </script>
 
 </body>
 </html>
-
+ 
