@@ -20,7 +20,6 @@
     --primary-mid: #1e40af;
     --primary-light: #eff6ff;
     --accent: #ea580c;
-    --accent-grad: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
     --gold: #f59e0b;
     --success: #16a34a;
     --danger: #dc2626;
@@ -57,10 +56,10 @@ body {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    background: rgba(255, 255, 255, 0.9);
+    background: rgba(255, 255, 255, 0.92);
     backdrop-filter: blur(6px);
     border: 1px solid #cbd5e1;
-    padding: 6px 12px;
+    padding: 6px 13px;
     border-radius: 50px;
     font-size: 11.5px;
     font-weight: 700;
@@ -203,15 +202,15 @@ body {
 .school-hero {
     background: linear-gradient(135deg, #0f296e 0%, #1e3a8a 60%, #1d4ed8 100%);
     color: #ffffff;
-    padding: 28px 20px 26px 20px;
+    padding: 30px 20px 28px 20px;
     text-align: center;
     position: relative;
 }
 
 .logo-ring {
-    width: 104px;
-    height: 104px;
-    margin: 0 auto 12px auto;
+    width: 106px;
+    height: 106px;
+    margin: 0 auto 14px auto;
     border-radius: 50%;
     background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #d97706 100%);
     padding: 4px;
@@ -240,16 +239,16 @@ body {
 
 .school-hero h1 {
     margin: 0;
-    font-size: 26px;
+    font-size: 27px;
     font-weight: 900;
     letter-spacing: 0.8px;
     color: #ffffff;
-    text-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    text-shadow: 0 2px 6px rgba(0,0,0,0.22);
 }
 
 .school-hero h2 {
-    margin: 4px 0 10px 0;
-    font-size: 15px;
+    margin: 4px 0 12px 0;
+    font-size: 15.5px;
     font-weight: 700;
     color: #fde68a;
     letter-spacing: 1.5px;
@@ -260,9 +259,9 @@ body {
     background: rgba(255, 255, 255, 0.14);
     border: 1px solid rgba(255, 255, 255, 0.35);
     color: #ffffff;
-    padding: 7px 18px;
+    padding: 7px 20px;
     border-radius: 50px;
-    font-size: 13px;
+    font-size: 13.5px;
     font-weight: 800;
     letter-spacing: 0.6px;
     backdrop-filter: blur(4px);
@@ -277,64 +276,23 @@ body {
     font-weight: 600;
 }
 
-/* ================= LIVE ADMIT CARD ANNOUNCEMENT STRIP ================= */
-.admit-live-banner {
-    background: linear-gradient(90deg, #fff7ed 0%, #ffedd5 100%);
-    border-bottom: 1.5px solid #fed7aa;
-    padding: 12px 20px;
-    display: none;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 10px;
-}
-
-.admit-live-info {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 13.5px;
-    font-weight: 700;
-    color: #9a3412;
-}
-
-.admit-go-btn {
-    background: var(--accent-grad);
-    color: #ffffff;
-    text-decoration: none;
-    padding: 9px 18px;
-    border-radius: 50px;
-    font-size: 13px;
-    font-weight: 800;
-    letter-spacing: 0.4px;
-    box-shadow: 0 4px 12px rgba(234, 88, 12, 0.32);
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    transition: transform 0.2s ease;
-}
-
-.admit-go-btn:hover {
-    transform: scale(1.03);
-}
-
 /* ================= PORTAL BODY ================= */
 .portal-body {
-    padding: 24px 22px 28px 22px;
+    padding: 26px 22px 30px 22px;
 }
 
-/* DESKTOP 2-COLUMN FORM GRID */
 .search-form-card {
     background: #f8fafc;
     border: 1.5px solid #e2e8f0;
     border-radius: 18px;
-    padding: 20px;
+    padding: 22px;
+    box-shadow: inset 0 1px 0 #ffffff;
 }
 
 .search-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 14px;
+    gap: 16px;
 }
 
 @media (max-width: 600px) {
@@ -342,11 +300,7 @@ body {
         grid-template-columns: 1fr;
     }
     .school-hero h1 {
-        font-size: 21px;
-    }
-    .admit-live-banner {
-        justify-content: center;
-        text-align: center;
+        font-size: 22px;
     }
 }
 
@@ -354,17 +308,17 @@ label {
     font-weight: 700;
     display: block;
     margin-bottom: 6px;
-    font-size: 13px;
-    color: #334155;
+    font-size: 13.5px;
+    color: #1e293b;
 }
 
 select, input {
     width: 100%;
-    padding: 13px 14px;
+    padding: 13px 15px;
     border: 1.5px solid #cbd5e1;
     border-radius: 12px;
-    font-size: 15px;
-    font-weight: 600;
+    font-size: 15.5px;
+    font-weight: 700;
     text-transform: uppercase;
     background-color: #ffffff;
     color: var(--text-main);
@@ -373,39 +327,88 @@ select, input {
 
 select:focus, input:focus {
     outline: none;
-    border-color: var(--primary-mid);
-    box-shadow: 0 0 0 4px rgba(30, 64, 175, 0.14);
+    border-color: #2563eb;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.16);
 }
 
-.primary-action-btn {
+/* ================= 🌟 ULTRA-GLOWING & SHINING CHECK RESULT BUTTON 🌟 ================= */
+.glowing-result-btn {
+    position: relative;
+    overflow: hidden;
     width: 100%;
-    padding: 14px;
-    margin-top: 16px;
-    background: linear-gradient(135deg, #0f296e 0%, #1d4ed8 100%);
+    padding: 16px 24px;
+    margin-top: 20px;
+    background: linear-gradient(135deg, #0052ff 0%, #1d4ed8 45%, #0033cc 100%);
     color: #ffffff;
-    border: none;
-    border-radius: 12px;
-    font-size: 16px;
-    font-weight: 800;
-    letter-spacing: 0.7px;
+    border: 2px solid #93c5fd;
+    border-radius: 14px;
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
     cursor: pointer;
-    box-shadow: 0 8px 20px -4px rgba(29, 78, 216, 0.45);
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    transition: all 0.2s ease;
+    gap: 10px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+    animation: neonPulseGlow 2s infinite ease-in-out;
+    transition: transform 0.2s ease, filter 0.2s ease;
 }
 
-.primary-action-btn:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 12px 24px -4px rgba(29, 78, 216, 0.55);
+/* Shimmer / Light Sweep Effect across button */
+.glowing-result-btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+        120deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.55) 50%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    transform: skewX(-25deg);
+    animation: lightSweep 2.6s infinite ease-in-out;
 }
 
-.primary-action-btn:disabled {
-    opacity: 0.65;
+@keyframes lightSweep {
+    0% { left: -100%; }
+    55%, 100% { left: 150%; }
+}
+
+@keyframes neonPulseGlow {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 
+            0 6px 20px rgba(37, 99, 235, 0.55),
+            0 0 18px rgba(59, 130, 246, 0.5),
+            inset 0 1px 1px rgba(255, 255, 255, 0.5);
+    }
+    50% {
+        transform: scale(1.018);
+        box-shadow: 
+            0 10px 28px rgba(37, 99, 235, 0.85),
+            0 0 34px rgba(96, 165, 250, 0.85),
+            inset 0 1px 2px rgba(255, 255, 255, 0.75);
+    }
+}
+
+.glowing-result-btn:hover {
+    filter: brightness(1.08);
+    transform: translateY(-2px) scale(1.015);
+}
+
+.glowing-result-btn:active {
+    transform: scale(0.98);
+}
+
+.glowing-result-btn:disabled {
+    opacity: 0.7;
     cursor: not-allowed;
-    transform: none;
+    animation: none;
 }
 
 /* COMING SOON CARD */
@@ -433,8 +436,8 @@ select:focus, input:focus {
 
 /* ================= TOP 3 TOPPERS HALL OF FAME ================= */
 .toppers-section {
-    margin-top: 24px;
-    background: #fffbeb;
+    margin-top: 26px;
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
     padding: 20px;
     border-radius: 18px;
     border: 1.5px solid #fde68a;
@@ -694,13 +697,19 @@ td {
 }
 
 .btn-sub {
-    padding: 12px;
+    padding: 13px;
     border: none;
-    border-radius: 10px;
+    border-radius: 12px;
     color: #ffffff;
-    font-size: 14px;
+    font-size: 14.5px;
     font-weight: 700;
     cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+    transition: transform 0.2s ease;
+}
+
+.btn-sub:hover {
+    transform: translateY(-1px);
 }
 
 /* LOADING & MODAL */
@@ -782,7 +791,7 @@ td {
 
 @media print {
     body { background: white !important; padding: 0 !important; }
-    .top-utility-bar, .school-hero, .admit-live-banner, .no-print, .footer { display: none !important; }
+    .top-utility-bar, .school-hero, .no-print, .footer { display: none !important; }
     .main-card { box-shadow: none !important; border: none !important; max-width: 100% !important; }
     .portal-body { padding: 0 !important; }
     #printableMarksheet { display: block !important; margin: 0 auto !important; }
@@ -834,7 +843,7 @@ td {
             <div class="logo-inner">
                 <img src="Screenshot_20260724-185055.jpg" alt="School Logo" onerror="this.style.display='none'; document.getElementById('fallbackSvgLogo').style.display='block';">
                 <!-- CRISP VECTOR SCHOOL CREST LOGO -->
-                <svg id="fallbackSvgLogo" style="display:none; width:74px; height:74px;" viewBox="0 0 100 100" fill="none">
+                <svg id="fallbackSvgLogo" style="display:none; width:76px; height:76px;" viewBox="0 0 100 100" fill="none">
                     <circle cx="50" cy="50" r="46" fill="#0f296e" stroke="#f59e0b" stroke-width="3"/>
                     <path d="M50 18L22 32L50 46L78 32L50 18Z" fill="#fbbf24"/>
                     <path d="M30 39V56C30 63 39 69 50 69C61 69 70 63 70 56V39L50 49L30 39Z" fill="#ffffff"/>
@@ -848,22 +857,7 @@ td {
         <h1 id="publicSchoolName">SMART PUBLIC SCHOOL</h1>
         <h2 id="publicBranch">ANDHARKOTHA</h2>
         <div class="exam-pill-banner" id="publicExamHeading">FIRST TERMINAL EXAMINATION 2026-27</div>
-        <p class="tagline">Dream • Learn • Achieve</p>
-    </div>
-
-    <!-- 🎫 LIVE ADMIT CARD STRIP (Automatically appears when Admin enables Admit Card!) -->
-    <div class="admit-live-banner no-print" id="admitLiveBanner">
-        <div class="admit-live-info">
-            <span style="font-size:22px;">🎫</span>
-            <div>
-                <div>Examination Admit Card is Live!</div>
-                <div style="font-size:11.5px; font-weight:500; color:#c2410c;">अपना प्रवेश पत्र (Hall Ticket) डाउनलोड करने के लिए यहाँ क्लिक करें</div>
-            </div>
-        </div>
-        <a href="admit.html" class="admit-go-btn">
-            <span>Download Admit Card</span>
-            <span>→</span>
-        </a>
+        <p class="tagline-text">Dream • Learn • Achieve</p>
     </div>
 
     <!-- PORTAL MAIN BODY -->
@@ -901,10 +895,11 @@ td {
                 </div>
             </div>
 
-            <button type="button" onclick="checkResult()" id="checkResultBtn" class="primary-action-btn">
+            <!-- 🌟 SUPER-GLOWING & SHINING CHECK RESULT BUTTON 🌟 -->
+            <button type="button" onclick="checkResult()" id="checkResultBtn" class="glowing-result-btn">
                 <span>⚡</span>
-                <span id="checkResultBtnText">CHECK & VIEW MARKSHEET</span>
-                <span>🔍</span>
+                <span id="checkResultBtnText">CHECK RESULT</span>
+                <span>✨</span>
             </button>
         </div>
 
@@ -972,7 +967,6 @@ let cloudSettings = {
     examName: "FIRST TERMINAL EXAMINATION",
     session: "2026-27",
     publishResultPortal: true,
-    publishAdmitCard: true,
     publishToppers: false,
     noticeLive: false,
     noticeTitle: "📢 SCHOOL NOTICE",
@@ -1069,7 +1063,6 @@ function initCloudSync() {
         updatePortalHeader();
         renderCornerNoticeBoard();
         checkResultPublicStatus();
-        syncAdmitCardBanner();
         renderPublicToppers();
 
         if (syncBadge) syncBadge.innerText = "Cloud Live • Synced";
@@ -1112,20 +1105,6 @@ function renderCornerNoticeBoard() {
         document.getElementById("popoverNoticeTitle").innerText = "📢 NOTICE BOARD";
         document.getElementById("popoverNoticeContent").innerText = "वर्तमान में कोई नई सूचना उपलब्ध नहीं है।";
         if (pingBadge) pingBadge.style.display = "none";
-    }
-}
-
-// Live Admit Card Banner controlled directly from teacher-admit.html
-function syncAdmitCardBanner() {
-    const banner = document.getElementById("admitLiveBanner");
-    if (!banner) return;
-    const isAdmitLive = cloudSettings.publishAdmitCard !== false;
-    const isResultViewOpen = document.getElementById("result").innerHTML !== "";
-
-    if (isAdmitLive && !isResultViewOpen) {
-        banner.style.display = "flex";
-    } else {
-        banner.style.display = "none";
     }
 }
 
@@ -1348,14 +1327,12 @@ window.checkResult = async function() {
 
     document.getElementById("searchSection").style.display = "none";
     document.getElementById("publicToppersContainer").style.display = "none";
-    document.getElementById("admitLiveBanner").style.display = "none";
     window.scrollTo({ top: 0, behavior: "smooth" });
 };
 
 window.resetResultSearchView = function() {
     document.getElementById("result").innerHTML = "";
     checkResultPublicStatus();
-    syncAdmitCardBanner();
     renderPublicToppers();
 };
 
